@@ -19,8 +19,8 @@
   "files": [
     {
       "path": "data/regenesis_verification_metrics.json",
-      "sha256": "7d12757ee2b0723964d621da31a5c6ec35a83ca5f918feee19be067c1e5b1304",
-      "bytes": 9291,
+      "sha256": "4cc51b13ecedcd5977a0a54f7221a29d40ba41ae1c5dff0fa65a975af3c6c633",
+      "bytes": 9255,
       "dataset_version": "v3.0.0",
       "data_tier": "summary",
       "description": "Solver-generated verification metrics (NIST-JANAF Sabatier equilibrium & Koschany 2016 LHHW 1D PFR, First-Law SOEC stack/system LHV efficiency, Hauch et al. 2020 reconciled degradation, Tsai-Wu FI, Jacobian spectrum)."
