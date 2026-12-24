@@ -46,7 +46,7 @@ def build_main_manuscript():
 <h1 class="paper-title">Project REGENESIS: Coupled Multi-Physics Kinetics, Parametric 3D Anisotropic Tsai-Wu Integrity, and Hauch-Calibrated SOEC Durability for Industrial Power-to-Gas Decarbonization</h1>
 <div class="author-block">
   <strong>Jacob J. Rasmussen</strong><sup>1,*</sup><br/>
-  <sup>1</sup>Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA &nbsp;|&nbsp; ORCID: 0009-0009-7084-6523
+  <sup>1</sup>Independent Researcher, Wisconsin, USA &nbsp;|&nbsp; ORCID: 0009-0009-7084-6523
 </div>
 
 <div class="abstract-box">
@@ -129,7 +129,7 @@ def build_supplementary():
 <span class="meta-short">Parametric Constitutive Tables &amp; Test Suite</span>
 <div class="journal-bar"><span>Applied Energy — Supplementary Information (APEN-D-26-26325)</span><span>December 24, 2026</span></div>
 <h1 class="paper-title">Supplementary Information: Coupled 4&times;4 Master Jacobian, Orthotropic Strengths &amp; Reproduction Guide</h1>
-<div class="author-block"><strong>Jacob J. Rasmussen</strong> &mdash; Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA (ORCID: 0009-0009-7084-6523)</div>
+<div class="author-block"><strong>Jacob J. Rasmussen</strong> &mdash; Independent Researcher, Wisconsin, USA (ORCID: 0009-0009-7084-6523)</div>
 <h2>S1. Cross-Domain Coupling Closures</h2>
 <ul>
   <li>Ohmic Heating Sensitivity: &part;<em>Q</em>&#775;/&part;&eta;<sub>act</sub> = 2.10 K&middot;V<sup>&minus;1</sup>&middot;s<sup>&minus;1</sup></li>
@@ -169,7 +169,7 @@ def build_cover_letter():
 <span class="meta-short">Cover Letter</span>
 <div class="letter-head">
   <strong style="font-size:12pt;color:#0B1F3A;">Jacob J. Rasmussen</strong><br/>
-  Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA | ORCID: 0009-0009-7084-6523<br/>
+  Independent Researcher, Wisconsin, USA | ORCID: 0009-0009-7084-6523<br/>
   Date: December 24, 2026
 </div>
 <p><strong>To the Editor-in-Chief,</strong><br/><em>Applied Energy</em> (Elsevier)</p>

@@ -10,7 +10,7 @@
 
 > **Manuscript ID:** `APEN-D-26-26325` (*Applied Energy*, Elsevier)  
 > **Title:** *"Project REGENESIS: Coupled Multi-Physics Kinetics, First-Principles Sabatier LHHW Methanation, Parametric 3D Anisotropic Tsai-Wu Integrity, and Hauch-Reconciled SOEC Durability for Industrial Power-to-Gas Decarbonization"*  
-> **Author:** Jacob J. Rasmussen — Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA; ORCID: [`0009-0009-7084-6523`](https://orcid.org/0009-0009-7084-6523)  
+> **Author:** Jacob J. Rasmussen — Independent Researcher, Wisconsin, USA; ORCID: [`0009-0009-7084-6523`](https://orcid.org/0009-0009-7084-6523)  
 > **Archive:** Zenodo version DOI [10.5281/zenodo.25610750](https://doi.org/10.5281/zenodo.25610750) (v3.0.0); Zenodo concept DOI [10.5281/zenodo.25610749](https://doi.org/10.5281/zenodo.25610749) (all versions)  
 > **Release date:** December 24, 2026
 

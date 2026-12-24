@@ -1,7 +1,7 @@
 """
 Project REGENESIS: First-Principles Sabatier CO2 Methanation Thermodynamic & LHHW Kinetic PFR Solver
 Manuscript ID: APEN-D-26-26325 (Applied Energy)
-Author: Jacob James Rasmussen (CVTC STEM Division)
+Author: Jacob James Rasmussen (Independent Researcher, Wisconsin, USA)
 ORCID: 0009-0009-7084-6523
 
 Reaction:
