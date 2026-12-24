@@ -1,5 +1,11 @@
 # Changelog
 
+## Compliance Pass — 2026-12-24 (GitHub Repository Compliance Checklist)
+
+- Added Tier 2 0D/1D Screening & Stability Model Scope & Status banner and code vs. prose/figures licensing note.
+- Added `.gitignore`, `pyproject.toml`, `data/manifest.json` (SHA-256 of `data/*.json` / `data/*.csv`) and `scripts/validate_manifest.py`; CI now validates the manifest.
+
+
 ## v2.0.0 — 2026-12-23 (Parametric SOEC Kinetics & Hauch et al. 2020 Calibration)
 
 ### Fixed

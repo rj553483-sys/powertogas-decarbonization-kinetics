@@ -1,0 +1,37 @@
+{
+  "manifest_schema_version": "1.0.0",
+  "repository": "powertogas-decarbonization-kinetics",
+  "generated": "2026-12-24",
+  "hash_algorithm": "sha256",
+  "validation": "python scripts/validate_manifest.py (also run in GitHub Actions CI)",
+  "data_tier_definitions": {
+    "raw": "Primary observational / experimental records as distributed by the source archive.",
+    "summary": "Derived, aggregated, or solver-generated values (not primary records).",
+    "config": "Reproduction / configuration inputs.",
+    "metadata": "Descriptive documentation about data access.",
+    "code": "Solver or verification source whose embedded constants are provenance inputs.",
+    "figure": "Committed vector figure generated from the solvers."
+  },
+  "notes": [
+    "0D/1D screening and stability model: results are model outputs calibrated to published correlations, not plant measurements.",
+    "data_tier: no entry is raw experimental data."
+  ],
+  "files": [
+    {
+      "path": "data/regenesis_verification_metrics.json",
+      "sha256": "e32601c22aebca2082ad45fe32ab190a8389c640d5be6c64bf5fd5f4bda69b0a",
+      "bytes": 2774,
+      "dataset_version": "v2.0.0",
+      "data_tier": "summary",
+      "description": "Verification metrics (Hauch et al. 2020 calibrated degradation, Tsai-Wu FI, Jacobian spectrum)."
+    },
+    {
+      "path": "data/lococv_cluster_validation.csv",
+      "sha256": "1eb00c72c44876b7407e7ec2633e3ad6fe65924ad98555245f1a24e397a84912",
+      "bytes": 383,
+      "dataset_version": "v2.0.0",
+      "data_tier": "summary",
+      "description": "Leave-one-cluster-out cross-validation summary by operating regime."
+    }
+  ]
+}

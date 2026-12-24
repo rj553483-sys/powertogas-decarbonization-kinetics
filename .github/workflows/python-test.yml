@@ -24,3 +24,5 @@ jobs:
           python src/master_jacobian_solver.py
           python src/structural_yield_solver.py
           python -m pytest -v
+      - name: Validate data/manifest.json (schema + SHA-256)
+        run: python scripts/validate_manifest.py

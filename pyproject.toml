@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "powertogas-decarbonization-kinetics"
+version = "2.0.0"
+description = "Project REGENESIS: 0D/1D SOEC power-to-gas screening and stability model"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Jacob James Rasmussen" }]
+dependencies = [
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+    "pandas>=2.0.0",
+    "matplotlib>=3.7.0",
+    "pytest>=7.0.0",
+    "reportlab>=4.0.0"
+]
+
+[tool.setuptools]
+packages = ["src"]
+
+[tool.pytest.ini_options]
+# "python -m pytest" puts the repository root on sys.path, so "src" imports resolve
+# without PYTHONPATH. CI baseline: Python 3.12.
+testpaths = ["tests"]

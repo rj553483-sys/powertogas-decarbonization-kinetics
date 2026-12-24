@@ -11,6 +11,12 @@
 
 ---
 
+## Scope & Status (Compliance Pass, 2026-12-24)
+
+> **Tier 2 — 0D/1D Screening & Stability Model.** Results are reduced-order screening outputs (Hauch et al. 2020 calibrated SOEC degradation, 3D-stress Tsai-Wu algebraic check, 4×4 Jacobian spectral stability, LOCOCV) — not 3D CFD/FEM or plant-scale experimental validation. Data provenance: [`data/manifest.json`](data/manifest.json).
+
+> **Licensing:** Source code (Python, scripts) and configuration files are released under the MIT License ([`LICENSE`](LICENSE)). Manuscript prose, documentation text, and figures are © 2026 Jacob James Rasmussen, all rights reserved; they may be quoted with attribution but are not relicensed under MIT.
+
 ## Executive Summary & v2.0.0 Parametric Upgrade
 
 Version **2.0.0** replaces all legacy hardcoded structural and durability placeholders with fully differentiable, physically calibrated parametric solvers (`3/3` `pytest` checks passing on NumPy 2.x):
@@ -75,3 +81,9 @@ python scripts/build_docs.py          # Rebuild journal-grade PDF deliverables
 
 > **Binary artifacts:** The repository tracks the vector SVG figures. The 300-DPI PNG figures and the `docs/*.pdf` manuscript deliverables are generated locally with the commands above (`scripts/build_docs.py` embeds the committed SVG figures) and are included in the accompanying release archive.
 - **References (DOIs):** Hauch et al. (2020) `10.1126/science.aba6118`; Tsai & Wu (1971) `10.1177/002199837100500106`; Mogensen et al. (2019) `10.1093/ce/zkz023`; Strang (1968) `10.1137/0705041`.
+
+Compliance checks:
+
+```bash
+python scripts/validate_manifest.py     # validate data/manifest.json schema, data_tier labels and SHA-256 checksums
+```
