@@ -1,5 +1,10 @@
 # Changelog
 
+## Repository Metadata Polish - 2026-12-24
+
+- Added live GitHub Actions CI badge to `README.md`.
+- Added `.zenodo.json` deposition metadata (used by Zenodo for any future archived release).
+
 ## Compliance Pass — 2026-12-24 (GitHub Repository Compliance Checklist)
 
 - Added Tier 2 0D/1D Screening & Stability Model Scope & Status banner and code vs. prose/figures licensing note.

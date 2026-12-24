@@ -4,6 +4,7 @@
 ![Pytest](https://img.shields.io/badge/pytest-3%2F3%20passing-16A34A)
 ![Calibration](https://img.shields.io/badge/SOEC-Hauch%20et%20al.%20(2020)%20Science-0072B2)
 ![License](https://img.shields.io/badge/license-MIT-4B5563)
+[![CI](https://github.com/rj553483-sys/powertogas-decarbonization-kinetics/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/powertogas-decarbonization-kinetics/actions/workflows/python-test.yml)
 
 > **Manuscript ID:** `APEN-D-26-26325` (*Applied Energy*, Elsevier)  
 > **Title:** *"Project REGENESIS: Coupled Multi-Physics Kinetics, Parametric 3D Anisotropic Tsai-Wu Integrity, and Hauch-Calibrated SOEC Durability for Industrial Power-to-Gas Decarbonization"*  

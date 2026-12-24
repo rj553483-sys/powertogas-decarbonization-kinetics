@@ -1,0 +1,21 @@
+{
+  "title": "powertogas-decarbonization-kinetics: Project REGENESIS Power-to-Gas SOEC Decarbonization Kinetics",
+  "description": "<p>Screening-model solvers and verification tests for coupled multi-physics kinetics, parametric 3D anisotropic Tsai-Wu integrity, and Hauch et al. (2020) calibrated SOEC durability for industrial power-to-gas decarbonization.</p>",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Rasmussen, Jacob James",
+      "affiliation": "Chippewa Valley Technical College (STEM Division)",
+      "orcid": "0009-0009-7084-6523"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "power-to-gas",
+    "SOEC",
+    "solid oxide electrolysis",
+    "decarbonization",
+    "kinetics"
+  ],
+  "access_right": "open"
+}
