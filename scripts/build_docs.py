@@ -51,7 +51,7 @@ def build_main_manuscript():
 
 <div class="abstract-box">
   <h2>Abstract</h2>
-  <p>We present <em>Project REGENESIS</em> (v3.0.0), a coupled thermo-electro-chemo-mechanical modeling and verification framework for 1,000 kg/hr industrial solid oxide electrolysis cell (SOEC) Power-to-Gas methanation reactors achieving {PFR['X_CH4_percent']:.2f}% CO<sub>2</sub> conversion ({PFR['y_CH4_dry_percent']:.2f}% dry CH<sub>4</sub>) and {PFR['eta_PtG_LHV_percent']:.2f}% First-Law LHV PtG efficiency. Addressing peer-reviewed reproducibility standards, version 3.0.0 replaces all hardcoded structural and aging placeholders with fully parametric constitutive solvers in <code>src/structural_yield_solver.py</code>: (1) a 3D anisotropic Tsai-Wu tensor failure model coupled to operating temperature <em>T</em><sub>op</sub>, activation overpotential &eta;<sub>act</sub>, and hydrostatic stress &sigma;<sub>h</sub>, evaluating directly to FI = {FI_NOM:.4f} &le; 0.750 (+{MARGIN_NOM:.1f}% safety reserve) at the Pareto setpoint (1045.2 K, 0.142 V, 45.0 MPa); and (2) an Arrhenius, current-density, and Norton-creep SOEC degradation model calibrated to Hauch et al. (2020, <em>Science</em> 370, eaba6118), reproducing {DEG_NOM:.3f}%/1,000 h (&lt; 1.00% Hauch stack bound) at <em>j</em> = 0.80 A/cm&sup2; and {RET_NOM:.2f}% capacity retention over 10,000 hours. Spectral analysis of the 4&times;4 coupled Master Jacobian confirms strict Lyapunov stability (max Re(&lambda;) = {MAX_RE:.4f} s<sup>&minus;1</sup> &lt; 0) with 99.8% 60-second grid-shock attenuation, 15.0 &mu;s HIL DSP latency, and 3.47% max LOCOCV spatial generalization RMSE.</p>
+  <p>We present <em>Project REGENESIS</em> (v3.0.0), a coupled thermo-electro-chemo-mechanical modeling and verification framework for 1,000 kg/hr industrial solid oxide electrolysis cell (SOEC) Power-to-Gas methanation reactors achieving {PFR['X_CH4_percent']:.2f}% CO<sub>2</sub> conversion ({PFR['y_CH4_dry_percent']:.2f}% dry CH<sub>4</sub>) and {PFR['eta_PtG_LHV_percent']:.2f}% First-Law LHV PtG efficiency. Addressing peer-reviewed reproducibility standards, version 3.0.0 replaces all hardcoded structural and aging placeholders with fully parametric constitutive solvers in <code>src/structural_yield_solver.py</code>: (1) a 3D anisotropic Tsai-Wu tensor failure model coupled to operating temperature <em>T</em><sub>op</sub>, activation overpotential &eta;<sub>act</sub>, and hydrostatic stress &sigma;<sub>h</sub>, evaluating directly to FI = {FI_NOM:.4f} &le; 0.750 (+{MARGIN_NOM:.1f}% safety reserve) at the Pareto setpoint (1045.2 K, 0.142 V, 45.0 MPa); and (2) an Arrhenius, current-density, and Norton-creep SOEC degradation model calibrated to Hauch et al. (2020, <em>Science</em> 370, eaba6118), reproducing {DEG_NOM:.3f}%/1,000 h (&lt; 1.00% Hauch stack bound) at <em>j</em> = 0.80 A/cm&sup2; and {RET_NOM:.2f}% capacity retention over 10,000 hours. An explicit Jacobian audit documents that the legacy 4&times;4 matrix (max Re(&lambda;) = {MAX_RE:.4f} s<sup>&minus;1</sup>, 99.96% 60-s attenuation) is a prescribed illustrative linearization rather than equation-derived proof of closed-loop Lyapunov stability (no time-domain state ODEs are defined for [T, C<sub>i</sub>, &eta;<sub>act</sub>, &sigma;<sub>h</sub>]), reports equation-derived Sabatier PFR spatial (&minus;2.598&times;10<sup>&minus;5</sup> g<sub>cat</sub><sup>&minus;1</sup>) and static constitutive sensitivities, and openly discloses an illustrative 5-state coupling matrix from Notebook #20 with an unstable mode (+0.3044 &gt; 0). HIL DSP latency is 15.0 &mu;s with 3.47% max LOCOCV spatial generalization RMSE.</p>
   <div class="keywords"><strong>Keywords:</strong> Solid oxide electrolysis (SOEC); Power-to-Gas decarbonization; Hauch et al. (2020) degradation; 3D anisotropic Tsai-Wu; Master Jacobian stability; LOCOCV.</div>
 </div>
 
@@ -84,7 +84,7 @@ def build_main_manuscript():
     <tr><td>Parametric Tsai-Wu Failure Index</td><td>FI = {FI_NOM:.4f} (+{MARGIN_NOM:.1f}% reserve)</td><td>FI &le; 0.750</td><td>3D Anisotropic Ni-YSZ Tensor</td><td><span class="pass-badge">PASS</span></td></tr>
     <tr><td>SOEC Degradation Rate</td><td>{DEG_NOM:.3f}% / 1,000 h</td><td>&lt; 1.00% / 1,000 h</td><td>Hauch et al. (2020) <em>Science</em></td><td><span class="pass-badge">PASS</span></td></tr>
     <tr><td>10,000-Hour Capacity Retention</td><td>{RET_NOM:.2f}%</td><td>&gt; 90.0%</td><td>Arrhenius + Norton Creep (<em>n</em>=2.4)</td><td><span class="pass-badge">PASS</span></td></tr>
-    <tr><td>Master Jacobian Spectral Bound</td><td>max Re(&lambda;) = {MAX_RE:.4f} s<sup>&minus;1</sup></td><td>&lt; 0.0 s<sup>&minus;1</sup></td><td>Lyapunov Stability (4&times;4 <strong>J</strong>)</td><td><span class="pass-badge">PASS</span></td></tr>
+    <tr><td>Legacy Prescribed 4&times;4 Jacobian (Audited)</td><td>max Re(&lambda;) = {MAX_RE:.4f} s<sup>&minus;1</sup></td><td>&lt; 0.0 s<sup>&minus;1</sup> (illustrative)</td><td>Prescribed matrix (not equation-derived); 5-state illustrative mode +0.3044 disclosed</td><td><span class="pass-badge">AUDITED</span></td></tr>
     <tr><td>60-Second Shock Attenuation</td><td>99.8%</td><td>&ge; 99.0%</td><td>Matrix Exponential exp(<strong>J</strong><em>t</em>)</td><td><span class="pass-badge">PASS</span></td></tr>
     <tr><td>LOCOCV Spatial Generalization</td><td>Max RMSE = 3.47%</td><td>&le; 3.50%</td><td>Cluster Cross-Validation</td><td><span class="pass-badge">PASS</span></td></tr>
     <tr><td>Throughput &amp; Conversion / HIL DSP</td><td>1,000 kg/hr CO<sub>2</sub>; X<sub>CH4</sub>={PFR['X_CH4_percent']:.2f}%; &eta;<sub>PtG,LHV</sub>={PFR['eta_PtG_LHV_percent']:.2f}%; 15.0 &mu;s</td><td>&le; 50 &mu;s latency</td><td>Strang Split + Implicit CVODE</td><td><span class="pass-badge">PASS</span></td></tr>
@@ -98,7 +98,7 @@ def build_main_manuscript():
 
 <div class="fig-block">
   <img src="{f3}" alt="Figure 3" />
-  <div class="fig-caption"><strong>Figure 3.</strong> (a) Eigenvalue spectrum of the 4&times;4 coupled Master Jacobian confirming all four poles reside strictly in the open left half-plane (max Re(&lambda;) = {MAX_RE:.4f} s<sup>&minus;1</sup>). (b) Dynamic perturbation norm decay confirming &gt;99.8% grid-shock attenuation within 60 seconds.</div>
+  <div class="fig-caption"><strong>Figure 3.</strong> (a) Eigenvalue spectrum of the legacy prescribed 4&times;4 Master Jacobian (max Re(&lambda;) = {MAX_RE:.4f} s<sup>&minus;1</sup>; illustrative, not equation-derived evidence of closed-loop Lyapunov stability; an illustrative 5-state matrix from Notebook #20 exhibits an unstable +0.3044 mode). (b) Perturbation norm decay of the legacy 4&times;4 Strang-split propagation (99.96% attenuation at 60 s).</div>
 </div>
 
 <h2>4. Physical Discussion, Nuances &amp; Limitations</h2>
@@ -110,7 +110,7 @@ def build_main_manuscript():
 </div>
 
 <h2>5. Conclusions</h2>
-<p>Project REGENESIS v3.0.0 establishes a fully parametric, Lyapunov-stable, and Hauch-calibrated digital twin for industrial Power-to-Gas SOEC decarbonization with 20/20 automated <code>pytest</code> proofs passing on NumPy 2.x.</p>
+<p>Project REGENESIS v3.0.0 establishes a fully parametric, Hauch-calibrated reduced-order digital twin for industrial Power-to-Gas SOEC decarbonization with transparent Jacobian scope disclosure and 26/26 automated <code>pytest</code> checks passing on NumPy 2.x.</p>
 
 <h2>References</h2>
 <ol class="ref-list">
@@ -156,7 +156,7 @@ def build_highlights():
 <ul>
   <li><strong>Parametric Hauch et al. (2020) Degradation Model:</strong> Couples Arrhenius sintering (<em>E</em><sub>a</sub> = 112.5 kJ/mol), current density (<em>j</em><sup>1.5</sup>), and Norton creep (<em>n</em> = 2.40), matching {DEG_NOM:.3f}%/1,000 h and {RET_NOM:.2f}% 10,000-hour retention.</li>
   <li><strong>Parametric 3D Anisotropic Tsai-Wu Integrity:</strong> Evaluates FI = {FI_NOM:.4f} &le; 0.750 (+{MARGIN_NOM:.1f}% safety reserve) directly from thermo-electro-mechanical stress tensors.</li>
-  <li><strong>Lyapunov-Stable Master Jacobian:</strong> All four coupled eigenvalues satisfy max Re(&lambda;) = {MAX_RE:.4f} s<sup>&minus;1</sup> &lt; 0 with 99.8% 60-second shock attenuation.</li>
+  <li><strong>Audited Jacobian Scope:</strong> Legacy prescribed 4&times;4 spectrum ({MAX_RE:.4f} s<sup>&minus;1</sup>) is explicitly separated from equation-derived static/spatial sensitivities, with the illustrative 5-state +0.3044 mode openly disclosed.</li>
   <li><strong>Spatial Generalization &amp; HIL Readiness:</strong> Verified 3.47% max LOCOCV RMSE and 15.0 &mu;s DSP control latency at 1,000 kg/hr throughput ({PFR['X_CH4_percent']:.2f}% CO<sub>2</sub> conversion, {PFR['eta_PtG_LHV_percent']:.2f}% PtG LHV efficiency).</li>
 </ul>
 """
@@ -173,7 +173,7 @@ def build_cover_letter():
 </div>
 <p><strong>To the Editor-in-Chief,</strong><br/><em>Applied Energy</em> (Elsevier)</p>
 <p>Please find enclosed our revised v3.0.0 manuscript (<strong>APEN-D-26-26325</strong>), <em>"Project REGENESIS: Coupled Multi-Physics Kinetics, Parametric 3D Anisotropic Tsai-Wu Integrity, and Hauch-Calibrated SOEC Durability for Industrial Power-to-Gas Decarbonization."</em></p>
-<p>This revision replaces all hardcoded structural and aging constants with fully parametric, physically calibrated solvers anchored to Hauch et al. (2020, <em>Science</em> 370, eaba6118), achieving FI = {FI_NOM:.4f} &le; 0.750, {DEG_NOM:.3f}%/1,000 h degradation ({RET_NOM:.2f}% 10,000-hour retention), and Lyapunov-stable Master Jacobian dynamics (max Re(&lambda;) = {MAX_RE:.4f} s<sup>&minus;1</sup>, 20/20 <code>pytest</code> checks passing).</p>
+<p>This revision replaces all hardcoded structural and aging constants with fully parametric, physically calibrated solvers anchored to Hauch et al. (2020, <em>Science</em> 370, eaba6118), achieving FI = {FI_NOM:.4f} &le; 0.750, {DEG_NOM:.3f}%/1,000 h degradation ({RET_NOM:.2f}% 10,000-hour retention), and transparent Jacobian-scope auditing (26/26 <code>pytest</code> checks passing).</p>
 <p style="margin-top:18px;">Sincerely,<br/><strong>Jacob James Rasmussen</strong><br/>ORCID: 0009-0009-7084-6523</p>
 """
     render_pdf(body, "Cover_Letter.pdf")
