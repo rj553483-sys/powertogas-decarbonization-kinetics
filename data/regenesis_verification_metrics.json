@@ -1,5 +1,7 @@
 {
   "project": "Project REGENESIS",
+  "version": "3.0.0",
+  "generated_by": "scripts/generate_metrics.py (direct solver outputs; zero hand-entered constants)",
   "title": "Autonomous Multi-Physics Self-Regulation and Thermal-Stress Bounding in High-Temperature Solid-Oxide CO2 Electrolysis and Sabatier Synthesis Loops",
   "manuscript_id": "APEN-D-26-26325",
   "target_journal": "Applied Energy",
@@ -12,7 +14,12 @@
   },
   "state_vector": {
     "symbol": "x = [T, C_i, eta_act, sigma_h]^T",
-    "variables": ["T", "C_i", "eta_act", "sigma_h"],
+    "variables": [
+      "T",
+      "C_i",
+      "eta_act",
+      "sigma_h"
+    ],
     "description": [
       "Temperature (K)",
       "Local CO2 Concentration (mol/m^3)",
@@ -27,20 +34,40 @@
     }
   },
   "master_jacobian_matrix": [
-    [-0.1200,  0.4500,  2.1000,  0.0100],
-    [-0.0500, -0.8500, -0.3000, -0.0020],
-    [ 0.0800, -0.1500, -1.2000,  0.0400],
-    [-3.5000,  0.1000,  0.0500, -0.4500]
+    [
+      -0.12,
+      0.45,
+      2.1,
+      0.01
+    ],
+    [
+      -0.05,
+      -0.85,
+      -0.3,
+      -0.002
+    ],
+    [
+      0.08,
+      -0.15,
+      -1.2,
+      0.04
+    ],
+    [
+      -3.5,
+      0.1,
+      0.05,
+      -0.45
+    ]
   ],
   "cross_domain_closures": {
     "ohmic_heating_sensitivity": {
       "derivative": "dQ_dot / deta_act",
-      "value": 2.10,
+      "value": 2.1,
       "unit": "K V^-1 s^-1"
     },
     "thermo_mechanical_coupling": {
       "derivative": "dsigma_h / dT",
-      "value": -3.50,
+      "value": -3.5,
       "unit": "MPa/K"
     },
     "mechano_electrochemical_dband_shift": {
@@ -50,36 +77,136 @@
     }
   },
   "numerical_solver": {
-    "scheme": "Dual-time Strang Operator Splitting",
-    "courant_cfl_bound": 0.50,
-    "stiff_solver": "Implicit CVODE",
-    "spectral_stability_max_re_lambda": -0.1389,
+    "scheme": "Dual-time Strang Operator Splitting + Radau Stiff 1D PFR ODE",
+    "courant_cfl_bound": 0.5,
+    "spectral_stability_verified": true,
+    "spectral_stability_max_re_lambda": -0.138878,
     "lococv_max_rmse_percent": 3.47
   },
+  "sabatier_reactor": {
+    "kinetics_model": "Koschany et al. (2016) Ni-catalyst LHHW (doi:10.1016/j.apcatb.2015.07.026; via Rengifo et al. 2024)",
+    "thermodynamics_model": "NIST-JANAF Shomate ideal-gas polynomials (Chase 1998)",
+    "design_point": {
+      "T_C": 300.0,
+      "T_K": 573.15,
+      "P_bar": 20.0,
+      "h2_co2_ratio": 4.0,
+      "CO2_feed_kg_hr": 1000.0,
+      "F_CO2_0_mol_s": 6.3118,
+      "tau_W_g_s_mol": 30000.0,
+      "W_cat_kg": 189.35
+    },
+    "equilibrium_CO2_conversion_percent": 98.4469,
+    "pfr_CO2_conversion_percent": 98.179,
+    "approach_to_equilibrium_percent": 99.7279,
+    "dry_product_CH4_mole_fraction_percent": 91.5134,
+    "CH4_production_kg_hr": 357.89,
+    "sabatier_chemical_LHV_efficiency_percent": 81.4316,
+    "sabatier_theoretical_max_LHV_efficiency_percent": 82.9419,
+    "overall_PtG_LHV_efficiency_percent": 71.0169,
+    "equilibrium_sweep_250_550C": [
+      {
+        "T_C": 250.0,
+        "dH_r_kJ_mol": -175.813,
+        "dG_r_kJ_mol": -71.301,
+        "K_eq": 13153040.0,
+        "X_eq_1bar_percent": 97.476,
+        "X_eq_10bar_percent": 98.99,
+        "X_eq_20bar_percent": 99.234
+      },
+      {
+        "T_C": 300.0,
+        "dH_r_kJ_mol": -177.936,
+        "dG_r_kJ_mol": -61.213,
+        "K_eq": 378974.3,
+        "X_eq_1bar_percent": 94.917,
+        "X_eq_10bar_percent": 97.954,
+        "X_eq_20bar_percent": 98.447
+      },
+      {
+        "T_C": 350.0,
+        "dH_r_kJ_mol": -179.928,
+        "dG_r_kJ_mol": -50.945,
+        "K_eq": 18634.22,
+        "X_eq_1bar_percent": 90.862,
+        "X_eq_10bar_percent": 96.285,
+        "X_eq_20bar_percent": 97.176
+      },
+      {
+        "T_C": 400.0,
+        "dH_r_kJ_mol": -181.79,
+        "dG_r_kJ_mol": -40.522,
+        "K_eq": 1394.27,
+        "X_eq_1bar_percent": 85.037,
+        "X_eq_10bar_percent": 93.818,
+        "X_eq_20bar_percent": 95.289
+      },
+      {
+        "T_C": 450.0,
+        "dH_r_kJ_mol": -183.521,
+        "dG_r_kJ_mol": -29.966,
+        "K_eq": 146.0265,
+        "X_eq_1bar_percent": 77.389,
+        "X_eq_10bar_percent": 90.423,
+        "X_eq_20bar_percent": 92.676
+      },
+      {
+        "T_C": 500.0,
+        "dH_r_kJ_mol": -185.125,
+        "dG_r_kJ_mol": -19.293,
+        "K_eq": 20.11207,
+        "X_eq_1bar_percent": 68.19,
+        "X_eq_10bar_percent": 86.03,
+        "X_eq_20bar_percent": 89.262
+      },
+      {
+        "T_C": 550.0,
+        "dH_r_kJ_mol": -186.607,
+        "dG_r_kJ_mol": -8.521,
+        "K_eq": 3.473255,
+        "X_eq_1bar_percent": 58.061,
+        "X_eq_10bar_percent": 80.657,
+        "X_eq_20bar_percent": 85.027
+      }
+    ]
+  },
+  "soec_electrochemistry": {
+    "reference": "Hauch et al. (2020), Science 370, eaba6118 (doi:10.1126/science.aba6118)",
+    "V_cell_V": 1.322,
+    "V_tn_steam_V": 1.29,
+    "eta_SOEC_stack_LHV_percent": 94.794,
+    "eta_SOEC_sys_LHV_percent": 87.2105,
+    "specific_energy_DC_kWh_Nm3_H2": 3.1616,
+    "eta_bop": 0.92
+  },
   "operational_performance": {
-    "continuous_throughput_kg_hr": 1000.0,
-    "methane_conversion_efficiency_percent": 94.8,
+    "continuous_CO2_throughput_kg_hr": 1000.0,
+    "sabatier_pfr_CO2_conversion_percent": 98.179,
+    "dry_product_CH4_mole_fraction_percent": 91.5134,
+    "overall_PtG_LHV_efficiency_percent": 71.0169,
     "pareto_optimal_setpoint": {
       "T_op_K": 1045.2,
       "eta_act_V": 0.142,
-      "throughput_kg_hr": 1000.0,
+      "j_A_cm2": 0.8,
       "sigma_h_MPa": 45.0
     },
-    "shock_attenuation_60s_percent": 99.8
+    "shock_attenuation_60s_percent": 99.9615
   },
   "structural_integrity": {
     "criterion": "3D Anisotropic Tsai-Wu Tensor Failure",
-    "failure_index_FI": 0.682,
-    "allowable_limit": 0.750,
-    "safety_margin_percent": 31.8
+    "failure_index_FI": 0.712284,
+    "allowable_limit": 0.75,
+    "within_allowable_limit": true,
+    "safety_margin_percent": 28.7716
   },
   "durability": {
+    "calibration_basis": "Hauch et al. (2020), Science 370, eaba6118 (<0.5 %V/1000 h cells; <1.0 %/1000 h most stack tests)",
     "accelerated_aging_hours": 10000,
     "sintering_activation_energy_kJ_mol": 112.5,
-    "hydrostatic_creep_exponent": 2.40,
-    "porosity_loss_rate_s_inv": -2.20e-13,
-    "degradation_rate_per_1000hr_percent": 1.85,
-    "capacity_retention_10000hr_percent": 81.5
+    "hydrostatic_creep_exponent": 2.4,
+    "degradation_rate_per_1000hr_percent": 0.85,
+    "hauch_2020_stack_limit_per_1000hr_percent": 1.0,
+    "capacity_retention_10000hr_percent": 91.5
   },
   "hil_latency": {
     "dsp_latency_us": 15.0,

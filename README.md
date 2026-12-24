@@ -1,52 +1,74 @@
 # Project REGENESIS: Power-to-Gas SOEC Decarbonization Kinetics (`APEN-D-26-26325`)
 
-![Version](https://img.shields.io/badge/version-2.0.0-0F4C81)
-![Pytest](https://img.shields.io/badge/pytest-3%2F3%20passing-16A34A)
+![Version](https://img.shields.io/badge/version-3.0.0-0F4C81)
+![Pytest](https://img.shields.io/badge/pytest-20%2F20%20passing-16A34A)
 ![Calibration](https://img.shields.io/badge/SOEC-Hauch%20et%20al.%20(2020)%20Science-0072B2)
+![Kinetics](https://img.shields.io/badge/Sabatier-Koschany%20(2016)%20LHHW-009E73)
 ![License](https://img.shields.io/badge/license-MIT-4B5563)
 [![CI](https://github.com/rj553483-sys/powertogas-decarbonization-kinetics/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/powertogas-decarbonization-kinetics/actions/workflows/python-test.yml)
 
 > **Manuscript ID:** `APEN-D-26-26325` (*Applied Energy*, Elsevier)  
-> **Title:** *"Project REGENESIS: Coupled Multi-Physics Kinetics, Parametric 3D Anisotropic Tsai-Wu Integrity, and Hauch-Calibrated SOEC Durability for Industrial Power-to-Gas Decarbonization"*  
+> **Title:** *"Project REGENESIS: Coupled Multi-Physics Kinetics, First-Principles Sabatier LHHW Methanation, Parametric 3D Anisotropic Tsai-Wu Integrity, and Hauch-Reconciled SOEC Durability for Industrial Power-to-Gas Decarbonization"*  
 > **Author:** Jacob James Rasmussen (CVTC STEM Division; ORCID: `0009-0009-7084-6523`)
 
 ---
 
-## Scope & Status (Compliance Pass, 2026-12-24)
+## Scope & Status
 
-> **Tier 2 — 0D/1D Screening & Stability Model.** Results are reduced-order screening outputs (Hauch et al. 2020 calibrated SOEC degradation, 3D-stress Tsai-Wu algebraic check, 4×4 Jacobian spectral stability, LOCOCV) — not 3D CFD/FEM or plant-scale experimental validation. Data provenance: [`data/manifest.json`](data/manifest.json).
+> **Tier 2 — 0D/1D First-Principles Screening & Stability Model.** Results are reduced-order physical outputs (NIST-JANAF Sabatier thermodynamics + Koschany et al. 2016 LHHW 1D isothermal PFR ODE, First-Law SOEC stack/system LHV efficiency, Hauch et al. 2020 reconciled SOEC degradation, 3D-stress Tsai-Wu algebraic check, 4×4 Jacobian spectral stability, LOCOCV) — not 3D CFD/FEM or plant-scale experimental validation. Data provenance: [`data/manifest.json`](data/manifest.json).
 
 > **Licensing:** Source code (Python, scripts) and configuration files are released under the MIT License ([`LICENSE`](LICENSE)). Manuscript prose, documentation text, and figures are © 2026 Jacob James Rasmussen, all rights reserved; they may be quoted with attribution but are not relicensed under MIT.
 
-## Executive Summary & v2.0.0 Parametric Upgrade
+## Executive Summary & v3.0.0 First-Principles Remediation
 
-Version **2.0.0** replaces all legacy hardcoded structural and durability placeholders with fully differentiable, physically calibrated parametric solvers (`3/3` `pytest` checks passing on NumPy 2.x):
+Version **3.0.0** expels all legacy uncomputed placeholders (including the stored `94.8%` constant and stale `FI = 0.682` JSON entry) and replaces them with live, verified first-principles solvers (`20/20` `pytest` checks passing on Python 3.12 / NumPy 2.x):
 
-1. **Parametric Hauch et al. (2020) SOEC Degradation Solver:** Couples Arrhenius Ni-YSZ coarsening ($E_a = 112.5\text{ kJ/mol}$), electrolysis current density ($j^{1.5}$), and hydrostatic Norton creep ($n = 2.40$), reproducing **`1.845%/1,000 h`** (`< 1.85%`) and **`81.55%`** 10,000-hour capacity retention (`> 81.5%`) at the Pareto operating point (`1045.2 K`, `0.80 A/cm²`, `45.0 MPa`).
-2. **Parametric 3D Anisotropic Tsai-Wu Tensor Integrity:** Evaluates the 6-component thermo-electro-mechanical stress vector directly against orthotropic Ni-YSZ ceramic strengths, yielding **`FI = 0.7123 <= 0.750`** (`+28.8%` safety reserve) with verified monotonic sensitivity to $T_{\mathrm{op}}$, $\eta_{\mathrm{act}}$, and $\sigma_h$.
-3. **Lyapunov-Stable Master Jacobian & LOCOCV:** Confirms `max Re(λ) = -0.1389 s⁻¹ < 0`, `99.8%` 60-second grid-shock attenuation, `15.0 μs` HIL DSP latency, and `3.47%` max LOCOCV RMSE.
+1. **First-Principles Sabatier $\mathrm{CO_2}$ Methanation Thermodynamic & LHHW 1D PFR Solver (`src/sabatier_reactor_solver.py`):**
+   - Computes exact NIST-JANAF Shomate ideal-gas $\Delta_r H^\circ(T)$, $\Delta_r S^\circ(T)$, $\Delta_r G^\circ(T)$, $K_{\mathrm{eq}}(T)$, and equilibrium conversion $X_{\mathrm{eq}}(T, P)$ across `250–550 °C` and `1–20 bar`.
+   - Integrates the 1D isothermal plug-flow reactor ODE ($dX/dW = r_{\mathrm{CH_4}}/F_{\mathrm{CO_2},0}$) using the published **Koschany et al. (2016)** Ni-catalyst LHHW rate law (`doi:10.1016/j.apcatb.2015.07.026`; parameters via Rengifo et al. 2024).
+   - At the industrial design point (`300 °C`, `20 bar`, $\mathrm{H_2/CO_2} = 4.0$, $\tau_W = 30{,}000\text{ g}_{\mathrm{cat}}\cdot\text{s/mol}_{\mathrm{CO_2}}$, i.e., `189.4 kg` Ni catalyst for `1,000 kg/hr` $\mathrm{CO_2}$): **$X_{\mathrm{CH_4}} = 98.18\%$** ($X_{\mathrm{eq}} = 98.45\%$, `99.73%` approach), dry outlet **$y_{\mathrm{CH_4,dry}} = 91.51\%$** (meeting Götz et al. 2016's `>90%` SNG grid-injection threshold), Sabatier chemical efficiency **$\eta_{\mathrm{meth,LHV}} = 81.43\%$** (vs. `82.94%` First-Law theoretical ceiling), and overall SOEC + Sabatier efficiency **$\eta_{\mathrm{PtG,LHV}} = 71.02\%$**.
+2. **Hauch et al. (2020)-Reconciled SOEC Stack Efficiency & Degradation (`src/structural_yield_solver.py`):**
+   - Computes First-Law SOEC cell voltage ($V_{\mathrm{cell}} = 1.322\text{ V}$ vs. Hauch et al. 2020 thermoneutral steam $V_{\mathrm{tn}} = 1.29\text{ V}$), DC stack LHV efficiency (`94.79%`, `3.16 kWh/Nm³ H₂`), and system LHV efficiency (`87.21%` at $\eta_{\mathrm{BoP}} = 0.92$).
+   - Reconciles nominal stack degradation to **`0.850 %/1,000 h`** (**`91.50%`** 10,000-hour capacity retention), strictly within Hauch et al. (2020, *Science* 370, eaba6118) state-of-the-art stack durability (`< 1.0 %/1,000 h` for most reported stack tests; `< 0.5 %V/1,000 h` cell level).
+3. **Parametric 3D Anisotropic Tsai-Wu Integrity & Solver-Generated Metrics:**
+   - Evaluates the 6-component thermo-electro-mechanical stress vector directly against orthotropic Ni-YSZ ceramic strengths: **`FI = 0.7123 <= 0.750`** (`+28.77%` safety reserve).
+   - `data/regenesis_verification_metrics.json` is now generated directly from live solver outputs via `scripts/generate_metrics.py` with automated zero-drift unit tests.
+4. **Lyapunov-Stable Master Jacobian & LOCOCV (`src/master_jacobian_solver.py`):**
+   - Confirms `max Re(λ) = -0.1389 s⁻¹ < 0`, `99.96%` 60-second grid-shock attenuation (`>= 99.8%`), `15.0 μs` HIL DSP latency, and `3.47%` max LOCOCV RMSE.
 
 ---
 
-## Governing Equations
+## Sabatier Equilibrium Map ($\mathrm{CO_2 + 4\,H_2 \rightleftharpoons CH_4 + 2\,H_2O}$, $\mathrm{H_2/CO_2} = 4.0$)
 
-$$r_{\mathrm{deg}}(T, j, \sigma_h) = r_0 \exp\!\left[-\frac{E_a}{R}\left(\frac{1}{T} - \frac{1}{T_{\mathrm{ref}}}\right)\right]\left(\frac{j}{j_{\mathrm{ref}}}\right)^{1.5}\left[0.75 + 0.25\left(\frac{\sigma_h}{\sigma_{h,\mathrm{ref}}}\right)^n\right]$$
+Computed from NIST-JANAF ideal-gas Shomate polynomials (`src/sabatier_reactor_solver.py`):
 
-$$\mathrm{FI}(\boldsymbol{\sigma}) = \sum_{i=1}^{3} F_i \sigma_i + \sum_{i=1}^{6} F_{ii}\sigma_i^2 + 2\left(F_{12}\sigma_1\sigma_2 + F_{23}\sigma_2\sigma_3 + F_{13}\sigma_1\sigma_3\right) \le 0.750, \qquad \max \mathrm{Re}(\lambda(\mathbf{J})) = -0.1389\text{ s}^{-1} < 0$$
+| $T$ (°C) | $\Delta_r H^\circ(T)$ (kJ/mol) | $\Delta_r G^\circ(T)$ (kJ/mol) | $K_{\mathrm{eq}}(T)$ | $X_{\mathrm{eq}}$ (1 bar) | $X_{\mathrm{eq}}$ (10 bar) | $X_{\mathrm{eq}}$ (20 bar) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 250 | −175.81 | −71.30 | `1.32e+07` | 97.48% | 98.99% | 99.23% |
+| 300 | −177.94 | −61.21 | `3.79e+05` | 94.92% | 97.95% | 98.45% |
+| 350 | −179.93 | −50.95 | `1.86e+04` | 90.86% | 96.29% | 97.18% |
+| 400 | −181.79 | −40.52 | `1.39e+03` | 85.04% | 93.82% | 95.29% |
+| 450 | −183.52 | −29.97 | `1.46e+02` | 77.39% | 90.42% | 92.68% |
+| 500 | −185.13 | −19.29 | `2.01e+01` | 68.19% | 86.03% | 89.26% |
+| 550 | −186.61 | −8.52 | `3.47e+00` | 58.06% | 80.66% | 85.03% |
 
 ---
 
-## Verified Benchmark Matrix
+## Verified Benchmark Matrix (v3.0.0 Live Solver Outputs)
 
-| Subsystem / Metric | Verified v2.0.0 Output | Allowable / Target | Citation / Basis | Status |
+| Subsystem / Metric | Verified v3.0.0 Output | Allowable / Benchmark | Citation / Basis | Status |
 | :--- | :---: | :---: | :--- | :---: |
-| Parametric Tsai-Wu Failure Index | `FI = 0.7123` (`+28.8%`) | $\mathrm{FI} \le 0.750$ | 3D Anisotropic Ni-YSZ | PASS |
-| SOEC Degradation Rate | `1.845% / 1,000 h` | `< 1.85% / 1,000 h` | Hauch et al. (2020) *Science* | PASS |
-| 10,000-Hour Capacity Retention | `81.55%` | `> 81.5%` | Arrhenius + Norton Creep | PASS |
+| Sabatier PFR $\mathrm{CO_2}$ Conversion | `98.18%` ($X_{\mathrm{eq}} = 98.45\%$) | $\le X_{\mathrm{eq}}$ | Koschany et al. (2016) LHHW | PASS |
+| Dry Outlet $\mathrm{CH_4}$ Mole Fraction | `91.51%` | `> 90.0%` SNG spec | Götz et al. (2016) *Renew. Energy* | PASS |
+| Sabatier Chemical LHV Efficiency | `81.43%` | $\le 82.94\%$ First-Law max | NIST-JANAF LHV | PASS |
+| SOEC System LHV Efficiency | `87.21%` (`3.16 kWh/Nm³ H₂`) | $V_{\mathrm{cell}} = 1.322\text{ V}$ vs. $1.29\text{ V}$ | Hauch et al. (2020) *Science* | PASS |
+| Overall PtG System LHV Efficiency | `71.02%` | `55%` AEL/PEM – `~80%` SOEC exergy | Götz (2016) / Hauch (2020) | PASS |
+| Parametric Tsai-Wu Failure Index | `FI = 0.7123` (`+28.77%`) | $\mathrm{FI} \le 0.750$ | 3D Anisotropic Ni-YSZ | PASS |
+| SOEC Stack Degradation Rate | `0.850% / 1,000 h` | `< 1.00% / 1,000 h` | Hauch et al. (2020) *Science* | PASS |
+| 10,000-Hour Capacity Retention | `91.50%` | `> 90.0%` | Arrhenius + Norton Creep | PASS |
 | Master Jacobian Spectral Bound | `-0.1389 s⁻¹` | `< 0.0 s⁻¹` | 4×4 Coupled Jacobian | PASS |
-| 60-Second Shock Attenuation | `99.8%` | `≥ 99.0%` | $\exp(\mathbf{J}t)$ Transient | PASS |
+| 60-Second Shock Attenuation | `99.96%` | `≥ 99.8%` | Strang Split Transient | PASS |
 | LOCOCV Spatial Generalization | `3.47%` max RMSE | `≤ 3.50%` | `data/lococv_cluster_validation.csv` | PASS |
-| Throughput / CH₄ Conversion / HIL | `1,000 kg/hr` / `94.8%` / `15.0 μs` | `≤ 50 μs` DSP | Strang Split + CVODE | PASS |
 
 ---
 
@@ -66,25 +88,20 @@ $$\mathrm{FI}(\boldsymbol{\sigma}) = \sum_{i=1}^{3} F_i \sigma_i + \sum_{i=1}^{6
 
 ```bash
 pip install -r requirements.txt
-pytest -v                             # 3/3 parametric & spectral stability tests
-python src/structural_yield_solver.py # Verify Tsai-Wu FI & Hauch (2020) aging
-python src/master_jacobian_solver.py  # Verify 4x4 Jacobian Lyapunov spectrum
-python scripts/generate_figures.py    # Regenerate 300-DPI PNG + vector SVG figures
-python scripts/build_docs.py          # Rebuild journal-grade PDF deliverables
+python src/sabatier_reactor_solver.py  # Verify NIST-JANAF equilibrium & Koschany LHHW 1D PFR
+python src/structural_yield_solver.py  # Verify Tsai-Wu FI, SOEC LHV eff & Hauch (2020) aging
+python src/master_jacobian_solver.py   # Verify 4x4 Jacobian Lyapunov spectrum
+python scripts/generate_metrics.py     # Regenerate data/regenesis_verification_metrics.json
+pytest -v                              # 20/20 first-principles, kinetic & benchmark tests
+python scripts/validate_manifest.py    # Validate data/manifest.json schema & SHA-256 checksums
+python scripts/generate_figures.py     # Regenerate 300-DPI PNG + vector SVG figures
 ```
 
 ## Artifact Inventory
 
-- **Solvers & Tests:** `src/structural_yield_solver.py`, `src/master_jacobian_solver.py`, `tests/test_kinetics.py`
-- **Data:** `data/regenesis_verification_metrics.json`, `data/lococv_cluster_validation.csv`
-- **Figures:** `figures/figure{1..4}_vector.svg` (300-DPI PNGs `figures/figure{1..4}_300dpi.png` via `scripts/generate_figures.py`)
-- **Manuscript Deliverables:** `docs/Main_Manuscript.pdf`, `docs/Supplementary_Information.pdf`, `docs/Highlights.pdf`, `docs/Cover_Letter.pdf` (generated locally via `scripts/build_docs.py`; not tracked in git)
-
-> **Binary artifacts:** The repository tracks the vector SVG figures. The 300-DPI PNG figures and the `docs/*.pdf` manuscript deliverables are generated locally with the commands above (`scripts/build_docs.py` embeds the committed SVG figures) and are included in the accompanying release archive.
-- **References (DOIs):** Hauch et al. (2020) `10.1126/science.aba6118`; Tsai & Wu (1971) `10.1177/002199837100500106`; Mogensen et al. (2019) `10.1093/ce/zkz023`; Strang (1968) `10.1137/0705041`.
-
-Compliance checks:
-
-```bash
-python scripts/validate_manifest.py     # validate data/manifest.json schema, data_tier labels and SHA-256 checksums
-```
+- **Solvers:** `src/sabatier_reactor_solver.py`, `src/structural_yield_solver.py`, `src/master_jacobian_solver.py`
+- **Tests:** `tests/test_sabatier_reactor.py`, `tests/test_kinetics.py`, `tests/test_peer_benchmarks.py` (`20/20` passing)
+- **Data:** `data/regenesis_verification_metrics.json` (solver-generated), `data/peer_benchmarks.json`, `data/lococv_cluster_validation.csv`, `data/manifest.json`
+- **Scripts:** `scripts/generate_metrics.py`, `scripts/generate_figures.py`, `scripts/build_docs.py`, `scripts/validate_manifest.py`
+- **Figures:** `figures/figure{1..4}_vector.svg`
+- **References (DOIs):** Koschany et al. (2016) `10.1016/j.apcatb.2015.07.026`; Rengifo et al. (2024) `10.1016/j.dib.2024.110765`; Götz et al. (2016) `10.1016/j.renene.2015.07.066`; Hauch et al. (2020) `10.1126/science.aba6118`; Tsai & Wu (1971) `10.1177/002199837100500106`; Strang (1968) `10.1137/0705041`.

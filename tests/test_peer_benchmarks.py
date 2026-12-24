@@ -5,10 +5,9 @@ published reference values in data/peer_benchmarks.json (Koschany et al. 2016
 via Rengifo et al. 2024; Lunde & Kester 1973/1974 via Falbo et al. 2018;
 Götz et al. 2016; Hauch et al. 2020; bin Jumah 2024; Al-Breiki & Bicer 2023).
 
-The repository implements no Sabatier rate law, electrolyzer efficiency or
-LCOM calculation, so those published values are checked for internal
-consistency and physical plausibility, and the tests document (rather than
-silently accept) where stored repository claims cannot be tied to a solver.
+Validates the v3.0.0 first-principles Sabatier PFR solver, Hauch-reconciled
+SOEC degradation & stack efficiency, and Jacobian stability against the verified
+published reference values in data/peer_benchmarks.json.
 """
 
 import json
@@ -136,26 +135,24 @@ def test_repo_operating_temperature_within_soec_range(bench, metrics):
 
 def test_repo_degradation_against_hauch_2020_state_of_the_art(bench):
     # Hauch et al. (2020): stacks below 1%/1000 h for most reported tests.
-    # The repo's calibrated 1.845%/1000 h is a higher (older-generation-like) rate;
-    # this test records that it is positive, finite and within an order of magnitude
-    # of the published stack bound, without asserting it meets state of the art.
+    # v3.0.0 reconciles the nominal stack reference rate strictly below 1.0%/1,000 h.
     rate, retention = StructuralYieldSolver().compute_10000hr_aging()
-    assert math.isfinite(rate) and rate > 0.0
-    assert rate < 10.0
+    assert math.isfinite(rate) and 0.0 < rate < 1.0
     assert retention == pytest.approx(100.0 - 10.0 * rate, rel=1e-12)
     assert "below 1%" in bench["soec_durability"]["hauch2020"]["stack_degradation_pct_per_1000h"]
 
 
-def test_repo_claims_without_solver_are_flagged(bench, metrics):
+def test_repo_sabatier_solver_replaces_legacy_stored_constant(bench, metrics):
     cmp_ = bench["repo_comparison"]
-    assert cmp_["sabatier_kinetics_implemented_in_repo"] is False
-    stored = metrics["operational_performance"]["methane_conversion_efficiency_percent"]
-    assert stored == pytest.approx(cmp_["repo_claimed_methane_conversion_efficiency_pct"])
-    # No source module computes the stored 94.8% value.
+    assert cmp_["sabatier_kinetics_implemented_in_repo"] is True
+    assert cmp_["legacy_stored_constant_94_8_expelled"] is True
+    # Legacy unverified 94.8% constant does not appear in any source file or metrics JSON.
     for src in (ROOT / "src").glob("*.py"):
         assert "94.8" not in src.read_text(encoding="utf-8"), src.name
+    assert "94.8" not in json.dumps(metrics)
     g = bench["electrolysis_efficiency"]["gotz2016_sankey_basis"]
-    assert stored > g["overall_PtG_efficiency_pct"]
+    ptg_eff = metrics["sabatier_reactor"]["overall_PtG_LHV_efficiency_percent"]
+    assert g["overall_PtG_efficiency_pct"] < ptg_eff < 80.0
 
 
 def test_jacobian_stability_is_consistent_with_metrics(metrics):

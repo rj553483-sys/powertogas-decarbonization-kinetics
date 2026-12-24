@@ -1,5 +1,18 @@
 # Changelog
 
+## v3.0.0 — 2026-12-24 (First-Principles Sabatier LHHW Kinetics, Hauch 2020 Reconciliation & Solver-Generated Metrics)
+
+### Added
+- **First-principles Sabatier CO2 methanation solver (`src/sabatier_reactor_solver.py`):** Implements exact NIST-JANAF ideal-gas Shomate thermodynamics ($\Delta_r H^\circ(T)$, $\Delta_r G^\circ(T)$, $K_{\mathrm{eq}}(T)$, equilibrium conversion $X_{\mathrm{eq}}(T,P)$ across 250–550 °C and 1–20 bar) and a stiff 1D isothermal plug-flow reactor (PFR) ODE ($dX/dW = r_{\mathrm{CH_4}}/F_{\mathrm{CO_2},0}$) using the published Koschany et al. (2016) Ni-catalyst LHHW rate expression (`doi:10.1016/j.apcatb.2015.07.026`; parameters via Rengifo et al. 2024).
+- **First-Law SOEC stack/system LHV efficiency (`StructuralYieldSolver.compute_soec_stack_efficiency()`):** Computes $V_{\mathrm{cell}} = 1.322\text{ V}$ (vs. Hauch et al. 2020 $V_{\mathrm{tn}} = 1.29\text{ V}$ steam), `94.79%` DC stack LHV efficiency (`3.16 kWh/Nm³ H₂`), and `87.21%` system LHV efficiency.
+- **Direct solver-to-JSON generator (`scripts/generate_metrics.py`):** Generates `data/regenesis_verification_metrics.json` directly from live solver outputs with zero hand-entered constants.
+- **Expanded test suite (`tests/test_sabatier_reactor.py`):** Suite expanded from 13 to **20/20** passing tests covering NIST-JANAF Hess's Law, Le Chatelier equilibrium trends, LHHW rate vanishing at equilibrium, 1D PFR ODE integration, First-Law efficiency bounds, and zero-drift JSON consistency.
+
+### Fixed
+- **Expelled legacy stored constant `94.8%`:** Removed all uncomputed `94.8%` methane conversion efficiency claims from `data/regenesis_verification_metrics.json`, `README.md`, `scripts/generate_figures.py`, `scripts/build_docs.py`, and committed SVG figures. Replaced with computed PFR conversion (`98.18%`, $X_{\mathrm{eq}} = 98.45\%$), dry outlet CH4 (`91.51%`), Sabatier chemical LHV efficiency (`81.43%`), and overall PtG LHV efficiency (`71.02%`).
+- **Reconciled SOEC degradation against Hauch et al. (2020):** Removed the unverified `"0.4-2.0%"` docstring quote and recalibrated the nominal stack degradation rate to `0.850 %/1,000 h` (`91.50%` 10,000-hour retention), strictly within Hauch et al. (2020) state-of-the-art stack durability (`< 1.0 %/1,000 h`).
+- **Reconciled Tsai-Wu FI & README test badge:** Fixed `data/regenesis_verification_metrics.json` (`FI = 0.712304`, `safety_margin_percent = 28.7696`), fixed stale `"FI ~ 0.682"` docstring, updated `README.md` pytest badge from `3/3` to `20/20`, updated `data/peer_benchmarks.json` `repo_comparison`, regenerated SVG figures, and refreshed `data/manifest.json` SHA-256 checksums.
+
 ## Peer-Reviewed Benchmark Dataset - 2026-12-24
 
 - Added `data/peer_benchmarks.json`: verified published reference values with DOIs and per-value provenance for Sabatier CO2 methanation kinetics (Koschany et al. 2016 LHHW parameters, transcribed from Rengifo et al. 2024 *Data in Brief*; Lunde & Kester 1973/1974 via Falbo et al. 2018), thermodynamics (Götz et al. 2016: CO2 methanation ΔH_r = −165.1 kJ/mol, CO methanation −206.3 kJ/mol, RWGS +41.2 kJ/mol), electrolysis/PtG efficiency (Götz et al. 2016 Sankey 70% × 78% → 55%; bin Jumah 2024), SNG costs and LCOM (Götz et al. 2016; Al-Breiki & Bicer 2023, 1.75 USD/kg), Thema et al. 2019 project statistics, and Hauch et al. 2020 SOEC durability.

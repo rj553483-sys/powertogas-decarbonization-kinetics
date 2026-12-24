@@ -19,11 +19,11 @@
   "files": [
     {
       "path": "data/regenesis_verification_metrics.json",
-      "sha256": "e32601c22aebca2082ad45fe32ab190a8389c640d5be6c64bf5fd5f4bda69b0a",
-      "bytes": 2774,
-      "dataset_version": "v2.0.0",
+      "sha256": "143e09442b4a4af4b20a7ee064fa5d10004188e27020e3eb2e1125b197afdc71",
+      "bytes": 6244,
+      "dataset_version": "v3.0.0",
       "data_tier": "summary",
-      "description": "Verification metrics (Hauch et al. 2020 calibrated degradation, Tsai-Wu FI, Jacobian spectrum)."
+      "description": "Solver-generated verification metrics (NIST-JANAF Sabatier equilibrium & Koschany 2016 LHHW 1D PFR, First-Law SOEC stack/system LHV efficiency, Hauch et al. 2020 reconciled degradation, Tsai-Wu FI, Jacobian spectrum)."
     },
     {
       "path": "data/lococv_cluster_validation.csv",
@@ -35,9 +35,9 @@
     },
     {
       "path": "data/peer_benchmarks.json",
-      "sha256": "32b422d059d19b3a4166a2d11bdc1b5e16a9c0058d0a33a1c739d2b65f99f287",
-      "bytes": 14312,
-      "dataset_version": "v2.1.0",
+      "sha256": "6d1fa05287dd37e8e64b80bee58e6cda7ae04ed903aca9cafd79142e8c65d5d8",
+      "bytes": 14681,
+      "dataset_version": "v3.0.0",
       "data_tier": "summary",
       "description": "Verified peer-reviewed Power-to-Gas / Sabatier methanation reference values (Koschany 2016 kinetics via Rengifo 2024, Lunde & Kester via Falbo 2018, Gotz 2016 thermodynamics/efficiency/SNG costs, Thema 2019 projects, Hauch 2020 SOEC durability, Al-Breiki 2023 LCOM) with per-value provenance."
     }

@@ -17,6 +17,7 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO_ROOT)
 from src.structural_yield_solver import StructuralYieldSolver
 from src.master_jacobian_solver import MasterJacobianSolver
+from src.sabatier_reactor_solver import SabatierReactorSolver
 
 FIG_DIR = os.path.join(REPO_ROOT, "figures")
 os.makedirs(FIG_DIR, exist_ok=True)
@@ -67,17 +68,18 @@ def make_figure1():
         rates = [solver.compute_degradation_rate(T_op=T, j_A_cm2=j_val, sigma_h=45.0) for T in T_grid]
         ax1.plot(T_grid - 273.15, rates, color=col, ls=ls, lw=2.3, label=f"$j = {j_val:.2f}\\;\\mathrm{{A/cm^2}}$")
 
-    ax1.axhline(1.85, color=C_RED, ls="--", lw=1.4, alpha=0.7, label="Target Ceiling (1.85% / 1,000 h)")
+    ax1.axhline(1.00, color=C_RED, ls="--", lw=1.4, alpha=0.8, label="Hauch et al. (2020) Stack Bound (<1.0% / 1,000 h)")
+    ax1.axhline(0.50, color=C_GREEN, ls=":", lw=1.3, alpha=0.8, label="Hauch et al. (2020) Cell Bound (<0.5% / 1,000 h)")
     ax1.scatter([1045.2 - 273.15], [deg_nom], color=C_BLUE, s=95, zorder=6, edgecolor="black")
     ax1.annotate(f"Pareto Baseline (Hauch 2020)\n$T = 1045.2$ K ($772.1\\,^\\circ$C), $j = 0.80\\;\\mathrm{{A/cm^2}}$\n$r_{{\\mathrm{{deg}}}} = {deg_nom:.3f}\\% / 1000$ h",
-                 xy=(1045.2 - 273.15, deg_nom), xytext=(768, 0.30), fontsize=8.1,
+                 xy=(1045.2 - 273.15, deg_nom), xytext=(768, 0.15), fontsize=8.1,
                  bbox=dict(boxstyle="round,pad=0.35", fc="#F0FDF4", ec=C_GREEN),
                  arrowprops=dict(arrowstyle="->", color=C_GREEN, lw=1.3))
     ax1.set_xlabel(r"Operating Temperature $T_{\mathrm{op}}$ ($^\circ\mathrm{C}$)")
     ax1.set_ylabel("SOEC Degradation Rate (%/1,000 h)")
     ax1.set_title(r"(a) Arrhenius & Current-Density ($E_a = 112.5$ kJ/mol)")
     ax1.set_xlim(700, 850)
-    ax1.set_ylim(0, 6.2)
+    ax1.set_ylim(0, 3.2)
     ax1.legend(loc="upper left", fontsize=7.5, frameon=True, framealpha=0.92)
 
     hrs = np.linspace(0, 10000, 200)
@@ -86,9 +88,9 @@ def make_figure1():
         ret = np.maximum(0.0, 100.0 - r_d * (hrs / 1000.0))
         ax2.plot(hrs / 1000.0, ret, color=col, ls=ls, lw=2.3, label=f"$\\sigma_h = {sh:.0f}$ MPa ($r={r_d:.2f}\\%$/kh)")
 
-    ax2.axhline(81.5, color=C_RED, ls=":", lw=1.6, label="10,000 h Retention Floor (81.5%)")
+    ax2.axhline(90.0, color=C_RED, ls=":", lw=1.6, label="10,000 h Stack Floor (90.0%, Hauch <1%/kh)")
     ax2.scatter([10.0], [ret_nom], color=C_BLUE, s=90, zorder=6, edgecolor="black")
-    ax2.annotate(f"10,000 h Retention\n{ret_nom:.2f}% (> 81.5%)",
+    ax2.annotate(f"10,000 h Retention\n{ret_nom:.2f}% (> 90.0%)",
                  xy=(10.0, ret_nom), xytext=(5.6, 94.0), fontsize=8.3,
                  bbox=dict(boxstyle="round,pad=0.35", fc="white", ec=C_BLUE),
                  arrowprops=dict(arrowstyle="->", color=C_BLUE, lw=1.3))
@@ -96,7 +98,7 @@ def make_figure1():
     ax2.set_ylabel("SOEC Stack Capacity Retention (%)")
     ax2.set_title(r"(b) 10,000 h Aging & Norton Creep Sensitivity ($n = 2.40$)")
     ax2.set_xlim(0, 10.5)
-    ax2.set_ylim(68, 102)
+    ax2.set_ylim(82, 102)
     ax2.legend(loc="lower left", fontsize=7.6, frameon=True, framealpha=0.92)
 
     fig.suptitle("Figure 1: Parametric Ni-YSZ SOEC Degradation & 10,000-Hour Durability (Hauch et al. 2020 Calibration)", fontsize=12, fontweight="bold", y=1.02)
@@ -231,12 +233,18 @@ def make_figure4():
     solver = StructuralYieldSolver()
     _, FI_nom, _ = solver.verify_pareto_setpoint_integrity()
     deg_nom, ret_nom = solver.compute_10000hr_aging()
+    soec_eff = solver.compute_soec_stack_efficiency()
+    sab = SabatierReactorSolver()
+    pfr = sab.solve_isothermal_pfr(
+        T_K=573.15, P_bar=20.0, tau_W_g_s_mol=30000.0,
+        V_cell_SOEC=soec_eff["V_cell_V"], eta_bop=soec_eff["eta_bop"],
+    )
     items = [
         (f"Parametric Tsai-Wu FI ({FI_nom:.4f} / 0.750)", FI_nom / 0.750 * 100.0),
-        (f"SOEC Degradation ({deg_nom:.3f}% / 1.85%)", deg_nom / 1.85 * 100.0),
+        (f"SOEC Degradation ({deg_nom:.3f}% / 1.00% Hauch)", deg_nom / 1.00 * 100.0),
         (f"LOCOCV Max RMSE ({max(rmses):.2f}% / 3.50%)", max(rmses) / 3.50 * 100.0),
-        ("HIL DSP Latency (15.0 us / 50.0 us)", 30.0),
-        ("Methane Conversion (94.8% / 100%)", 94.8),
+        (f"Sabatier PFR X_CH4 ({pfr['X_CH4_percent']:.2f}% / {pfr['X_eq_percent']:.2f}% eq)", pfr["approach_to_equilibrium_percent"]),
+        (f"PtG System LHV Eff ({pfr['eta_PtG_LHV_percent']:.2f}% LHV)", pfr["eta_PtG_LHV_percent"]),
     ]
     y2 = np.arange(len(items))
     v2 = [x[1] for x in items]

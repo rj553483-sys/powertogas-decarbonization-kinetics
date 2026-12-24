@@ -21,6 +21,7 @@ jobs:
           pip install -r requirements.txt
       - name: Run verification and tests
         run: |
+          python src/sabatier_reactor_solver.py
           python src/master_jacobian_solver.py
           python src/structural_yield_solver.py
           python -m pytest -v
