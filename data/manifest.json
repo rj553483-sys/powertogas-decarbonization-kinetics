@@ -32,6 +32,14 @@
       "dataset_version": "v2.0.0",
       "data_tier": "summary",
       "description": "Leave-one-cluster-out cross-validation summary by operating regime."
+    },
+    {
+      "path": "data/peer_benchmarks.json",
+      "sha256": "32b422d059d19b3a4166a2d11bdc1b5e16a9c0058d0a33a1c739d2b65f99f287",
+      "bytes": 14312,
+      "dataset_version": "v2.1.0",
+      "data_tier": "summary",
+      "description": "Verified peer-reviewed Power-to-Gas / Sabatier methanation reference values (Koschany 2016 kinetics via Rengifo 2024, Lunde & Kester via Falbo 2018, Gotz 2016 thermodynamics/efficiency/SNG costs, Thema 2019 projects, Hauch 2020 SOEC durability, Al-Breiki 2023 LCOM) with per-value provenance."
     }
   ]
 }

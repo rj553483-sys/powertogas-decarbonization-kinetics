@@ -1,0 +1,305 @@
+{
+  "dataset": "peer_benchmarks",
+  "repository": "powertogas-decarbonization-kinetics",
+  "compiled": "2026-12-24",
+  "purpose": "Verified peer-reviewed reference values (Sabatier CO2 methanation kinetics, thermodynamics, electrolysis efficiency, SNG/LCOM economics, SOEC durability) for benchmarking the Project REGENESIS screening model.",
+  "provenance_policy": "Every value is transcribed from the cited source. 'primary_text_read' = value read directly in the cited paper's full text; 'secondary_peer_reviewed' = value attributed to the cited paper by another peer-reviewed/peer-reviewed-data publication whose text was read; 'crossref_metadata' = bibliographic metadata only. Nothing is estimated or invented.",
+  "references": {
+    "koschany2016": {
+      "citation": "Koschany, F.; Schlereth, D.; Hinrichsen, O. (2016). On the kinetics of the methanation of carbon dioxide on coprecipitated NiAl(O)x. Applied Catalysis B: Environmental 181, 504-516.",
+      "doi": "10.1016/j.apcatb.2015.07.026",
+      "verified_via": "Crossref metadata; DOI confirmed on the ScienceDirect PII page S092633731530045X",
+      "primary_full_text_read": false
+    },
+    "lunde_kester_1973": {
+      "citation": "Lunde, P. J.; Kester, F. L. (1973). Rates of methane formation from carbon dioxide and hydrogen over a ruthenium catalyst. Journal of Catalysis 30, 423-429.",
+      "doi": "10.1016/0021-9517(73)90159-0",
+      "verified_via": "Crossref metadata",
+      "primary_full_text_read": false
+    },
+    "lunde_kester_1974": {
+      "citation": "Lunde, P. J.; Kester, F. L. (1974). Carbon Dioxide Methanation on a Ruthenium Catalyst. Industrial & Engineering Chemistry Process Design and Development 13(1), 27-33.",
+      "doi": "10.1021/i260049a005",
+      "verified_via": "Crossref metadata",
+      "primary_full_text_read": false
+    },
+    "falbo2018": {
+      "citation": "Falbo, L.; Martinelli, M.; Visconti, C. G.; Lietti, L.; Bassano, C.; Deiana, P. (2018). Kinetics of CO2 methanation on a Ru-based catalyst at process conditions relevant for Power-to-Gas applications. Applied Catalysis B: Environmental.",
+      "doi": "10.1016/j.apcatb.2017.11.066",
+      "verified_via": "Author manuscript (CC-BY-NC-ND) at Politecnico di Milano repository, which states the published DOI",
+      "primary_full_text_read": true
+    },
+    "gotz2016": {
+      "citation": "Götz, M.; Lefebvre, J.; Mörs, F.; McDaniel Koch, A.; Graf, F.; Bajohr, S.; Reimert, R.; Kolb, T. (2016). Renewable Power-to-Gas: A technological and economic review. Renewable Energy 85, 1371-1390.",
+      "doi": "10.1016/j.renene.2015.07.066",
+      "verified_via": "Crossref metadata; open-access published version (KIT repository) full text read",
+      "primary_full_text_read": true
+    },
+    "thema2019": {
+      "citation": "Thema, M.; Bauer, F.; Sterner, M. (2019). Power-to-Gas: Electrolysis and methanation status review. Renewable and Sustainable Energy Reviews 112, 775-787.",
+      "doi": "10.1016/j.rser.2019.06.030",
+      "verified_via": "Crossref metadata; ScienceDirect abstract/highlights read (full text not retrieved)",
+      "primary_full_text_read": false
+    },
+    "ronsch2016": {
+      "citation": "Rönsch, S.; Schneider, J.; Matthischke, S.; Schlüter, M.; Götz, M.; Lefebvre, J.; Prabhakaran, P.; Bajohr, S. (2016). Review on methanation - From fundamentals to current projects. Fuel 166, 276-296.",
+      "doi": "10.1016/j.fuel.2015.10.111",
+      "verified_via": "Crossref metadata (full text not retrieved)",
+      "primary_full_text_read": false
+    },
+    "hauch2020": {
+      "citation": "Hauch, A.; Küngas, R.; Blennow, P.; Hansen, A. B.; Hansen, J. B.; Mathiesen, B. V.; Mogensen, M. B. (2020). Recent advances in solid oxide cell technology for electrolysis. Science 370(6513), eaba6118.",
+      "doi": "10.1126/science.aba6118",
+      "verified_via": "Crossref metadata; DTU Orbit accepted manuscript full text read",
+      "primary_full_text_read": true
+    },
+    "albreiki2023": {
+      "citation": "Al-Breiki, M.; Bicer, Y. (2023). Techno-economic evaluation of a power-to-methane plant: Levelized cost of methane, financial performance metrics, and sensitivity analysis. Chemical Engineering Journal 471, 144725.",
+      "doi": "10.1016/j.cej.2023.144725",
+      "verified_via": "Crossref metadata; abstract read from the figshare record of the article (23674452)",
+      "primary_full_text_read": false
+    },
+    "binjumah2024": {
+      "citation": "bin Jumah, A. (2024). A comprehensive review of production, applications, and the path to a sustainable energy future with hydrogen. RSC Advances 14(36), 26400-26423.",
+      "doi": "10.1039/d4ra04559a",
+      "verified_via": "Crossref metadata; PMC11340430 full text read",
+      "primary_full_text_read": true
+    },
+    "rengifo2024": {
+      "citation": "Rengifo, C.; Novoa, M. P.; Cobo, M.; Figueredo, M. (2024). Data from steady-state simulation and economic evaluation in the power to methane context for synthetic natural gas production and power generation. Data in Brief 56, 110765.",
+      "doi": "10.1016/j.dib.2024.110765",
+      "verified_via": "Crossref metadata; PMC11388278 full text read",
+      "primary_full_text_read": true
+    }
+  },
+  "methanation_kinetics": {
+    "koschany2016_LHHW": {
+      "source": "koschany2016",
+      "transcribed_from": "rengifo2024",
+      "provenance": "secondary_peer_reviewed",
+      "note": "Rengifo et al. (2024) Data in Brief, Appendix E: 'Langmuir-Hinshelwood-Hougen-Watson (LHHW) kinetics proposed by Koschany in [7]' with parameters in Table E.2. The primary Koschany et al. (2016) PDF was not accessible for direct transcription. Rengifo et al. describe the catalyst as Ni/SiO2, whereas the Koschany title specifies coprecipitated NiAl(O)x; catalyst identity should be checked against the primary paper before reuse.",
+      "catalyst_as_titled_by_koschany": "coprecipitated NiAl(O)x",
+      "rate_equation": "r = k * p_CO2^0.5 * p_H2^0.5 * (1 - p_CH4 * p_H2O^2 / (K_eq * p_CO2 * p_H2^4)) / (1 + K_OH * p_H2O / p_H2^0.5 + K_H2 * p_H2^0.5 + K_mix * p_CO2^0.5)^2",
+      "temperature_dependence": {
+        "k": "k = k0 * exp[(Ea/R) * (1/T_ref - 1/T)]",
+        "K_i": "K_i = K_i0 * exp[(dH_i/R) * (1/T_ref - 1/T)]",
+        "K_eq": "K_eq = 137 * T^-3.989 * exp(158.7 / (R*T))  [as printed in Rengifo et al. 2024, Eq. E.3]"
+      },
+      "parameters": {
+        "k0": {
+          "value": 0.000346,
+          "unit": "mol bar^-1 s^-1 g_cat^-1"
+        },
+        "Ea": {
+          "value": 77.5,
+          "unit": "kJ/mol"
+        },
+        "T_ref": {
+          "value": 555,
+          "unit": "K"
+        },
+        "K_OH_0": {
+          "value": 0.5,
+          "unit": "bar^-0.5"
+        },
+        "K_H2_0": {
+          "value": 0.44,
+          "unit": "bar^-0.5"
+        },
+        "K_mix_0": {
+          "value": 0.88,
+          "unit": "bar^-0.5"
+        },
+        "dH_OH": {
+          "value": 22.4,
+          "unit": "kJ/mol"
+        },
+        "dH_H2": {
+          "value": -6.2,
+          "unit": "kJ/mol"
+        },
+        "dH_mix": {
+          "value": -10,
+          "unit": "kJ/mol"
+        }
+      }
+    },
+    "lunde_kester_empirical": {
+      "source": [
+        "lunde_kester_1973",
+        "lunde_kester_1974"
+      ],
+      "transcribed_from": "falbo2018",
+      "provenance": "secondary_peer_reviewed",
+      "catalyst": "0.5% Ru/Al2O3",
+      "rate_equation": "r_CO2 = k * { [P_CO2]^n * [P_H2]^(4n) - [P_CH4]^n * [P_H2O]^(2n) / (K_eq(T))^n }",
+      "parameters": {
+        "Ea": {
+          "value": 71,
+          "unit": "kJ/mol"
+        },
+        "n": {
+          "value": 0.225,
+          "unit": "-"
+        }
+      },
+      "conditions": {
+        "T_C": "200-350",
+        "P_ata": 1,
+        "H2_CO2": "2-4",
+        "CO2_conversion_percent": "0-18"
+      },
+      "falbo2018_refit_comparison": {
+        "note": "Falbo et al. (2018) refits of the same Lunde-Kester form on 0.5 wt.% Ru/gamma-Al2O3 (Table 4); reported for context, not original Lunde-Kester values.",
+        "dataset1_atmospheric": {
+          "k0": 18.26,
+          "Ea_kJ_mol": 68.1,
+          "n": 0.14
+        },
+        "dataset2_all_pressures": {
+          "k0": 9.37,
+          "Ea_kJ_mol": 65.2,
+          "n": 0.076
+        }
+      }
+    }
+  },
+  "thermodynamics": {
+    "sabatier_CO2_methanation": {
+      "reaction": "CO2(g) + 4 H2(g) <-> CH4(g) + 2 H2O(g)",
+      "dH_r_298_kJ_mol": -165.1,
+      "source": "gotz2016",
+      "provenance": "primary_text_read",
+      "location": "Eq. 6"
+    },
+    "CO_methanation": {
+      "reaction": "CO(g) + 3 H2(g) <-> CH4(g) + H2O(g)",
+      "dH_r_298_kJ_mol": -206.3,
+      "source": "gotz2016",
+      "provenance": "primary_text_read",
+      "location": "Eq. 7"
+    },
+    "reverse_water_gas_shift": {
+      "reaction": "CO2(g) + H2(g) <-> CO(g) + H2O(g)",
+      "dH_r_298_kJ_mol": 41.2,
+      "source": "gotz2016",
+      "provenance": "primary_text_read",
+      "location": "Eq. 8"
+    },
+    "water_splitting": {
+      "dH_298_kJ_mol": 285.8,
+      "dG_298_kJ_mol": 237.1,
+      "source": "gotz2016",
+      "provenance": "primary_text_read",
+      "location": "Eqs. 1 and 4"
+    },
+    "equilibrium_constraints": {
+      "source": "gotz2016",
+      "provenance": "primary_text_read",
+      "CO2_conversion_for_CH4_above_90pct": "almost 98%",
+      "CO2_conversion_for_CH4_95pct": "99%",
+      "T_for_98pct_CO2_conversion": "below 225 °C at 1 bar, or below 300 °C at 20 bar",
+      "Ni_selectivity": "almost 100%"
+    },
+    "SOEC_thermoneutral_potential_V": {
+      "steam": 1.29,
+      "CO2": 1.47,
+      "source": "hauch2020",
+      "provenance": "primary_text_read"
+    },
+    "SOEC_operating_temperature_C": {
+      "range": "600-850",
+      "source": "hauch2020",
+      "provenance": "primary_text_read"
+    }
+  },
+  "electrolysis_efficiency": {
+    "gotz2016_sankey_basis": {
+      "electrolysis_electrical_efficiency_pct": 70,
+      "electrolysis_basis": "AEL and PEM delivering H2 at 25 bar",
+      "methanation_efficiency_pct": 78,
+      "methanation_basis": "20 bar, maximum chemical efficiency",
+      "overall_PtG_efficiency_pct": 55,
+      "source": "gotz2016",
+      "provenance": "primary_text_read",
+      "location": "Section 5.2 and Fig. 11"
+    },
+    "gotz2016_system_power_consumption_kWh_per_m3_H2_HS": {
+      "note": "Götz et al. Table 1; 'HS' is defined in the paper's symbol list as higher heating value (kWh/m3). No SOEC consumption value is given.",
+      "alkaline_current": [
+        "4.5-7",
+        "4.7-5.4",
+        "5.4-8.2"
+      ],
+      "PEM_current": [
+        "4.5-7.5",
+        "5.2-7.1",
+        "4.9-5.2"
+      ],
+      "source": "gotz2016",
+      "provenance": "primary_text_read"
+    },
+    "binjumah2024": {
+      "water_electrolysis_fossil_energy_efficiency_pct": "62-82",
+      "green_H2_cost_assumption_efficiency_pct_LHV": 65,
+      "source": "binjumah2024",
+      "provenance": "primary_text_read"
+    },
+    "requested_band_60_70_LHV": {
+      "status": "not_verified_as_stated",
+      "note": "A published statement of '60-70% LHV' electrolyzer efficiency was not located in the accessible texts. The verified published values above (65% LHV assumption; 62-82% water electrolysis; 70% electrical efficiency in the Götz Sankey) bracket it and are used instead."
+    },
+    "hauch2020_SOEC_biogas_upgrading_pilot": {
+      "SOEC_power_consumption_kWh_per_Nm3_H2": 3.07,
+      "DC_to_extra_methane_exergy_efficiency_pct": "close to 80",
+      "source": "hauch2020",
+      "provenance": "primary_text_read"
+    }
+  },
+  "economics": {
+    "gotz2016_SNG_generation_costs": {
+      "source": "gotz2016",
+      "provenance": "primary_text_read",
+      "location": "Section 5.3.2.3",
+      "buchholz_lignite_CO2_800_1200_h_per_a_ct_per_kWh": "60-90",
+      "EE_consultant_today_ct_per_kWh": "16.5-39.2",
+      "EE_consultant_2050_ct_per_kWh": "7.2-10.2",
+      "natural_gas_reference_ct_per_kWh": "approximately 2-3",
+      "biomethane_reference_ct_per_kWh": "about 7"
+    },
+    "albreiki2023_LCOM": {
+      "LCOM_USD_per_kg": 1.75,
+      "NPV_USD": -3818163,
+      "IRR_pct": -1,
+      "source": "albreiki2023",
+      "provenance": "primary_text_read (abstract)"
+    },
+    "thema2019_projects_and_costs": {
+      "projects_evaluated_since_1988": 153,
+      "active_PtG_projects_early_2019": 95,
+      "combined_load_active_MWel": 38.6,
+      "cost_projection": "cost reductions for electrolysis and methanation to less than 500 EUR/kWel until 2050 if the current trend continues",
+      "source": "thema2019",
+      "provenance": "primary_text_read (abstract and highlights)"
+    }
+  },
+  "soec_durability": {
+    "hauch2020": {
+      "cell_degradation_pct_per_1000h": "below 0.5 %V/1000 h (cells at 1 A/cm2)",
+      "stack_degradation_pct_per_1000h": "below 1% per 1000 h for most reported stack tests (steam, CO2 or co-electrolysis)",
+      "source": "hauch2020",
+      "provenance": "primary_text_read"
+    }
+  },
+  "repo_comparison": {
+    "note": "Computed comparisons are performed in tests/test_peer_benchmarks.py; statuses recorded here describe what the repository currently contains.",
+    "sabatier_kinetics_implemented_in_repo": false,
+    "electrolyzer_efficiency_computed_in_repo": false,
+    "LCOM_computed_in_repo": false,
+    "repo_claimed_methane_conversion_efficiency_pct": 94.8,
+    "repo_claimed_value_status": "Stored constant in data/regenesis_verification_metrics.json; no solver computes it. As a CO2 conversion it is below the ~98% Götz et al. (2016) give as required for >90% CH4; as an electrical-to-chemical PtG efficiency it exceeds the 55% Götz chain efficiency and the ~80% SOEC-to-methane exergy efficiency of Hauch et al. (2020). The repository does not define which basis applies.",
+    "repo_degradation_rate_pct_per_1000h": 1.845,
+    "repo_degradation_status": "Above the Hauch et al. (2020) state-of-the-art statements (<0.5 %V/1000 h cell level; <1%/1000 h for most stack tests). The solver docstring's attribution '0.4-2.0%/1000 h at 750-850 C, 0.5-1.0 A/cm^2' to Hauch et al. (2020) was not found in the Hauch text read.",
+    "metrics_json_FI_stale": "data/regenesis_verification_metrics.json stores failure_index_FI = 0.682 and safety_margin_percent = 31.8, while src/structural_yield_solver.py computes FI = 0.7123 and +28.8%."
+  }
+}

@@ -1,5 +1,12 @@
 # Changelog
 
+## Peer-Reviewed Benchmark Dataset - 2026-12-24
+
+- Added `data/peer_benchmarks.json`: verified published reference values with DOIs and per-value provenance for Sabatier CO2 methanation kinetics (Koschany et al. 2016 LHHW parameters, transcribed from Rengifo et al. 2024 *Data in Brief*; Lunde & Kester 1973/1974 via Falbo et al. 2018), thermodynamics (Götz et al. 2016: CO2 methanation ΔH_r = −165.1 kJ/mol, CO methanation −206.3 kJ/mol, RWGS +41.2 kJ/mol), electrolysis/PtG efficiency (Götz et al. 2016 Sankey 70% × 78% → 55%; bin Jumah 2024), SNG costs and LCOM (Götz et al. 2016; Al-Breiki & Bicer 2023, 1.75 USD/kg), Thema et al. 2019 project statistics, and Hauch et al. 2020 SOEC durability.
+- Added `tests/test_peer_benchmarks.py` (10 tests; suite now 13/13): citation/DOI completeness, Hess-law consistency of the methanation enthalpies, physical Koschany rate behaviour, Lunde-Kester parameter bands, PtG chain-efficiency product, SOEC operating-temperature range, and explicit flags that the stored 94.8% "methane conversion efficiency" is not computed by any solver.
+- Listed `data/peer_benchmarks.json` in `data/manifest.json` (SHA-256).
+- Recorded discrepancies for follow-up: `data/regenesis_verification_metrics.json` stores FI = 0.682 / 31.8% while the solver computes FI = 0.7123 / 28.8%; the 1.845%/1,000 h degradation rate exceeds Hauch et al. (2020) state-of-the-art statements (<1%/1,000 h for most stack tests).
+
 ## Repository Metadata Polish - 2026-12-24
 
 - Added live GitHub Actions CI badge to `README.md`.
