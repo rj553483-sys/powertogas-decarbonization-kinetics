@@ -41,12 +41,12 @@ def build_main_manuscript():
 <span class="meta-short">Coupled Power-to-Gas SOEC Kinetics &amp; Parametric Durability</span>
 <div class="journal-bar">
   <span>Applied Energy (Elsevier) — Full Technical Manuscript</span>
-  <span>Version 3.0.0 | December 23, 2026</span>
+  <span>Version 3.0.0 | December 24, 2026</span>
 </div>
 <h1 class="paper-title">Project REGENESIS: Coupled Multi-Physics Kinetics, Parametric 3D Anisotropic Tsai-Wu Integrity, and Hauch-Calibrated SOEC Durability for Industrial Power-to-Gas Decarbonization</h1>
 <div class="author-block">
-  <strong>Jacob James Rasmussen</strong><sup>1,*</sup><br/>
-  <sup>1</sup>STEM Division, Chippewa Valley Technical College (CVTC), Eau Claire, WI, USA &nbsp;|&nbsp; ORCID: 0009-0009-7084-6523
+  <strong>Jacob J. Rasmussen</strong><sup>1,*</sup><br/>
+  <sup>1</sup>Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA &nbsp;|&nbsp; ORCID: 0009-0009-7084-6523
 </div>
 
 <div class="abstract-box">
@@ -56,7 +56,7 @@ def build_main_manuscript():
 </div>
 
 <h2>1. Introduction &amp; Parametric Constitutive Upgrade (v3.0.0)</h2>
-<p>High-temperature Ni-YSZ solid oxide electrolysis cells (SOECs) coupled to catalytic Sabatier methanation coupled to Koschany et al. (2016) Ni-catalyzed Sabatier methanation deliver {PFR['eta_PtG_LHV_percent']:.2f}% overall LHV PtG efficiency ({PFR['eta_meth_LHV_percent']:.2f}% methanation LHV vs. 82.94% First-Law ceiling), but industrial deployment is constrained by two tightly coupled degradation mechanisms: microstructural Ni coarsening/percolation loss under high current density and thermo-electro-mechanical cracking of brittle ceramic YSZ electrolytes during renewable grid transients. Version 3.0.0 replaces static point estimates with physically grounded, differentiable parametric equations anchored to Hauch et al. (2020) and verified across 20/20 automated <code>pytest</code> sensitivity and spectral stability tests.</p>
+<p>High-temperature Ni-YSZ solid oxide electrolysis cells (SOECs; Mogensen et al., 2019) coupled to Koschany et al. (2016) Ni-catalyzed Sabatier methanation deliver {PFR['eta_PtG_LHV_percent']:.2f}% overall LHV PtG efficiency ({PFR['eta_meth_LHV_percent']:.2f}% methanation LHV vs. 82.94% First-Law ceiling), but industrial deployment is constrained by two tightly coupled degradation mechanisms: microstructural Ni coarsening/percolation loss under high current density and thermo-electro-mechanical cracking of brittle ceramic YSZ electrolytes during renewable grid transients. Version 3.0.0 replaces static point estimates with physically grounded, differentiable parametric equations anchored to Hauch et al. (2020) and verified across 26/26 automated <code>pytest</code> checks.</p>
 
 <h2>2. Governing Equations &amp; Coupled Closures</h2>
 <div class="eq-box">
@@ -115,6 +115,7 @@ def build_main_manuscript():
 <h2>References</h2>
 <ol class="ref-list">
   <li>Hauch, A., K&uuml;ngas, R., Blennow, P., Hansen, A. B., Hansen, J. B., Mathiesen, B. V., &amp; Mogensen, M. B. (2020). Recent advances in solid oxide cell technology for electrolysis. <em>Science</em>, 370(6513), eaba6118. https://doi.org/10.1126/science.aba6118</li>
+  <li>Koschany, F., Schlereth, D., &amp; Hinrichsen, O. (2016). On the kinetics of the methanation of carbon dioxide on coprecipitated NiAl(O)<sub>x</sub>. <em>Applied Catalysis B: Environmental</em>, 181, 504–516. https://doi.org/10.1016/j.apcatb.2015.07.026</li>
   <li>Tsai, S. W., &amp; Wu, E. M. (1971). A general theory of strength for anisotropic materials. <em>Journal of Composite Materials</em>, 5(1), 58–80. https://doi.org/10.1177/002199837100500106</li>
   <li>Mogensen, M. B., Chen, M., Frandsen, H. L., Graves, C., Hansen, J. B., Hansen, K. V., ... &amp; Sun, X. (2019). Reversible solid-oxide cells for clean and sustainable energy. <em>Clean Energy</em>, 3(3), 175–201. https://doi.org/10.1093/ce/zkz023</li>
   <li>Strang, G. (1968). On the construction and comparison of difference schemes. <em>SIAM Journal on Numerical Analysis</em>, 5(3), 506–517. https://doi.org/10.1137/0705041</li>
@@ -126,9 +127,9 @@ def build_supplementary():
     body = f"""
 <span class="meta-id">Supplementary Information — Project REGENESIS v3.0.0</span>
 <span class="meta-short">Parametric Constitutive Tables &amp; Test Suite</span>
-<div class="journal-bar"><span>Applied Energy — Supplementary Information (APEN-D-26-26325)</span><span>December 23, 2026</span></div>
+<div class="journal-bar"><span>Applied Energy — Supplementary Information (APEN-D-26-26325)</span><span>December 24, 2026</span></div>
 <h1 class="paper-title">Supplementary Information: Coupled 4&times;4 Master Jacobian, Orthotropic Strengths &amp; Reproduction Guide</h1>
-<div class="author-block"><strong>Jacob James Rasmussen</strong> (ORCID: 0009-0009-7084-6523)</div>
+<div class="author-block"><strong>Jacob J. Rasmussen</strong> &mdash; Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA (ORCID: 0009-0009-7084-6523)</div>
 <h2>S1. Cross-Domain Coupling Closures</h2>
 <ul>
   <li>Ohmic Heating Sensitivity: &part;<em>Q</em>&#775;/&part;&eta;<sub>act</sub> = 2.10 K&middot;V<sup>&minus;1</sup>&middot;s<sup>&minus;1</sup></li>
@@ -167,9 +168,9 @@ def build_cover_letter():
 <span class="meta-id">Cover Letter — Project REGENESIS (APEN-D-26-26325)</span>
 <span class="meta-short">Cover Letter</span>
 <div class="letter-head">
-  <strong style="font-size:12pt;color:#0B1F3A;">Jacob James Rasmussen</strong><br/>
-  STEM Division, Chippewa Valley Technical College (CVTC) | ORCID: 0009-0009-7084-6523<br/>
-  Date: December 23, 2026
+  <strong style="font-size:12pt;color:#0B1F3A;">Jacob J. Rasmussen</strong><br/>
+  Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA | ORCID: 0009-0009-7084-6523<br/>
+  Date: December 24, 2026
 </div>
 <p><strong>To the Editor-in-Chief,</strong><br/><em>Applied Energy</em> (Elsevier)</p>
 <p>Please find enclosed our revised v3.0.0 manuscript (<strong>APEN-D-26-26325</strong>), <em>"Project REGENESIS: Coupled Multi-Physics Kinetics, Parametric 3D Anisotropic Tsai-Wu Integrity, and Hauch-Calibrated SOEC Durability for Industrial Power-to-Gas Decarbonization."</em></p>
