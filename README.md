@@ -127,3 +127,9 @@ powertogas-decarbonization-kinetics/
 **Jacob James Rasmussen**, Sole Author & Principal Investigator  
 CVTC STEM Division, Chippewa Valley Technical College, Shell Lake, WI, USA  
 ORCID: 0009-0009-7084-6523
+
+---
+
+## Parametric Kinetics & Degradation Update (v2.0.0)
+
+Hardcoded `FI = 0.682` and `1.845%/1,000 h` return values in `src/structural_yield_solver.py` have been replaced with parametric thermo-electro-mechanical Tsai-Wu and Arrhenius/current-density SOEC degradation functions calibrated to **Hauch et al. (2020, *Science* 370, eaba6118, doi:10.1126/science.aba6118)**, verified by `tests/test_kinetics.py`.
