@@ -70,6 +70,8 @@ python scripts/build_docs.py          # Rebuild journal-grade PDF deliverables
 
 - **Solvers & Tests:** `src/structural_yield_solver.py`, `src/master_jacobian_solver.py`, `tests/test_kinetics.py`
 - **Data:** `data/regenesis_verification_metrics.json`, `data/lococv_cluster_validation.csv`
-- **Figures:** `figures/figure{1..4}_vector.svg` and `figures/figure{1..4}_300dpi.png`
-- **Manuscript Deliverables:** `docs/Main_Manuscript.pdf`, `docs/Supplementary_Information.pdf`, `docs/Highlights.pdf`, `docs/Cover_Letter.pdf`
+- **Figures:** `figures/figure{1..4}_vector.svg` (300-DPI PNGs `figures/figure{1..4}_300dpi.png` via `scripts/generate_figures.py`)
+- **Manuscript Deliverables:** `docs/Main_Manuscript.pdf`, `docs/Supplementary_Information.pdf`, `docs/Highlights.pdf`, `docs/Cover_Letter.pdf` (generated locally via `scripts/build_docs.py`; not tracked in git)
+
+> **Binary artifacts:** The repository tracks the vector SVG figures. The 300-DPI PNG figures and the `docs/*.pdf` manuscript deliverables are generated locally with the commands above (`scripts/build_docs.py` embeds the committed SVG figures) and are included in the accompanying release archive.
 - **References (DOIs):** Hauch et al. (2020) `10.1126/science.aba6118`; Tsai & Wu (1971) `10.1177/002199837100500106`; Mogensen et al. (2019) `10.1093/ce/zkz023`; Strang (1968) `10.1137/0705041`.
