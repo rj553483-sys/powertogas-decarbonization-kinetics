@@ -23,4 +23,4 @@ jobs:
         run: |
           python src/master_jacobian_solver.py
           python src/structural_yield_solver.py
-          pytest -v
+          python -m pytest -v
