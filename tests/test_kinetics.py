@@ -39,7 +39,7 @@ def test_hauch_2020_degradation_parametric_sensitivity():
 def test_master_jacobian_spectral_stability():
     jsolver = MasterJacobianSolver()
     stable, max_re, _ = jsolver.verify_spectral_stability()
-    assert stable is True
+    assert bool(stable) is True
     assert max_re < 0.0
     _, _, atten = jsolver.simulate_transient_shock()
     assert atten >= 99.8
