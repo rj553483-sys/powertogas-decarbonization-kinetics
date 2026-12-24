@@ -6,6 +6,7 @@
 ![Kinetics](https://img.shields.io/badge/Sabatier-Koschany%20(2016)%20LHHW-009E73)
 ![License](https://img.shields.io/badge/license-MIT-4B5563)
 [![CI](https://github.com/rj553483-sys/powertogas-decarbonization-kinetics/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/powertogas-decarbonization-kinetics/actions/workflows/python-test.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610750.svg)](https://doi.org/10.5281/zenodo.25610750)
 
 > **Manuscript ID:** `APEN-D-26-26325` (*Applied Energy*, Elsevier)  
 > **Title:** *"Project REGENESIS: Coupled Multi-Physics Kinetics, First-Principles Sabatier LHHW Methanation, Parametric 3D Anisotropic Tsai-Wu Integrity, and Hauch-Reconciled SOEC Durability for Industrial Power-to-Gas Decarbonization"*  
