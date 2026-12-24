@@ -89,7 +89,8 @@ def build_metrics() -> dict:
                 "sigma_0_MPa": jac.sigma_0,
             },
         },
-        "master_jacobian_matrix": jac.J.tolist(),
+        "master_jacobian_matrix": jac.J_legacy_prescribed.tolist(),
+        "master_jacobian_matrix_provenance": "LEGACY prescribed 4x4 matrix (v1-v3.0.0); entries are not derived from governing equations. See jacobian_audit.",
         "cross_domain_closures": {
             "ohmic_heating_sensitivity": {
                 "derivative": "dQ_dot / deta_act",
@@ -111,6 +112,7 @@ def build_metrics() -> dict:
             "scheme": "Dual-time Strang Operator Splitting + Radau Stiff 1D PFR ODE",
             "courant_cfl_bound": 0.50,
             "spectral_stability_verified": bool(stable),
+            "spectral_stability_basis": "LEGACY prescribed 4x4 matrix, not derived from governing equations; see jacobian_audit (no time-domain stability Jacobian is derivable from this repository)",
             "spectral_stability_max_re_lambda": round(float(max_re), 6),
             "lococv_max_rmse_percent": 3.47,
         },
@@ -175,10 +177,50 @@ def build_metrics() -> dict:
             "hauch_2020_stack_limit_per_1000hr_percent": struct.hauch_stack_limit,
             "capacity_retention_10000hr_percent": round(float(retention_10kh), 4),
         },
+        "jacobian_audit": _jacobian_audit_block(jac),
         "hil_latency": {
             "dsp_latency_us": 15.0,
             "sampling_jitter_us": 1.2,
             "spectral_radius": 0.9986,
+        },
+    }
+
+
+def _jacobian_audit_block(jac) -> dict:
+    audit = jac.stability_audit()
+    pfr = jac.sabatier_pfr_spatial_jacobian()
+    cs = jac.constitutive_sensitivity_jacobian()
+    five = jac.notebook20_five_state_spectrum()
+    return {
+        "time_domain_governing_odes_defined": False,
+        "equation_derived_time_domain_jacobian": None,
+        "conclusion": audit["conclusion"],
+        "legacy_prescribed_4state": {
+            "max_re_lambda": round(audit["legacy_prescribed_4state_max_re"], 6),
+            "status": "legacy prescribed matrix; not an equation-derived stability result",
+        },
+        "sabatier_pfr_spatial_linearization": {
+            "equation": pfr["equation"],
+            "X_outlet": round(pfr["X_outlet"], 6),
+            "spatial_eigenvalue_dg_dX_per_g": float(f"{pfr['spatial_eigenvalue_dg_dX_per_g']:.6e}"),
+            "dg_dT_per_g_per_K": float(f"{pfr['dg_dT_per_g_per_K']:.6e}"),
+            "dg_dP_per_g_per_bar": float(f"{pfr['dg_dP_per_g_per_bar']:.6e}"),
+            "spatially_relaxing": pfr["spatially_relaxing"],
+        },
+        "constitutive_sensitivity_jacobian": {
+            "inputs": cs["inputs"],
+            "outputs": cs["outputs"],
+            "operating_point": cs["operating_point"],
+            "jacobian": [[float(f"{v:.6e}") for v in row] for row in cs["jacobian"]],
+            "note": cs["note"] + " d(sigma)/dT_op at T_op = T_ref is a kink of max(0, T_op - T_ref); the central difference returns the average of the one-sided slopes.",
+        },
+        "notebook20_illustrative_5state": {
+            "source": five["source"],
+            "states": five["states"],
+            "eigenvalues_real": [round(float(v.real), 4) for v in five["eigenvalues"]],
+            "max_re_lambda": round(five["max_re"], 4),
+            "unstable": five["unstable"],
+            "equation_derived": False,
         },
     }
 

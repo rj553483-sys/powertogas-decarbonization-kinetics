@@ -1,7 +1,7 @@
 # Project REGENESIS: Power-to-Gas SOEC Decarbonization Kinetics (`APEN-D-26-26325`)
 
 ![Version](https://img.shields.io/badge/version-3.0.0-0F4C81)
-![Pytest](https://img.shields.io/badge/pytest-20%2F20%20passing-16A34A)
+![Pytest](https://img.shields.io/badge/pytest-26%2F26%20passing-16A34A)
 ![Calibration](https://img.shields.io/badge/SOEC-Hauch%20et%20al.%20(2020)%20Science-0072B2)
 ![Kinetics](https://img.shields.io/badge/Sabatier-Koschany%20(2016)%20LHHW-009E73)
 ![License](https://img.shields.io/badge/license-MIT-4B5563)
@@ -16,13 +16,13 @@
 
 ## Scope & Status
 
-> **Tier 2 — 0D/1D First-Principles Screening & Stability Model.** Results are reduced-order physical outputs (NIST-JANAF Sabatier thermodynamics + Koschany et al. 2016 LHHW 1D isothermal PFR ODE, First-Law SOEC stack/system LHV efficiency, Hauch et al. 2020 reconciled SOEC degradation, 3D-stress Tsai-Wu algebraic check, 4×4 Jacobian spectral stability, LOCOCV) — not 3D CFD/FEM or plant-scale experimental validation. Data provenance: [`data/manifest.json`](data/manifest.json).
+> **Tier 2 — 0D/1D First-Principles Screening & Stability Model.** Results are reduced-order physical outputs (NIST-JANAF Sabatier thermodynamics + Koschany et al. 2016 LHHW 1D isothermal PFR ODE, First-Law SOEC stack/system LHV efficiency, Hauch et al. 2020 reconciled SOEC degradation, 3D-stress Tsai-Wu algebraic check, legacy prescribed 4×4 Jacobian (audited; see Jacobian audit), LOCOCV) — not 3D CFD/FEM or plant-scale experimental validation. Data provenance: [`data/manifest.json`](data/manifest.json).
 
 > **Licensing:** Source code (Python, scripts) and configuration files are released under the MIT License ([`LICENSE`](LICENSE)). Manuscript prose, documentation text, and figures are © 2026 Jacob James Rasmussen, all rights reserved; they may be quoted with attribution but are not relicensed under MIT.
 
 ## Executive Summary & v3.0.0 First-Principles Remediation
 
-Version **3.0.0** expels all legacy uncomputed placeholders (including the stored `94.8%` constant and stale `FI = 0.682` JSON entry) and replaces them with live, verified first-principles solvers (`20/20` `pytest` checks passing on Python 3.12 / NumPy 2.x):
+Version **3.0.0** expels all legacy uncomputed placeholders (including the stored `94.8%` constant and stale `FI = 0.682` JSON entry) and replaces them with live, verified first-principles solvers (`26/26` `pytest` checks passing on Python 3.12 / NumPy 2.x):
 
 1. **First-Principles Sabatier $\mathrm{CO_2}$ Methanation Thermodynamic & LHHW 1D PFR Solver (`src/sabatier_reactor_solver.py`):**
    - Computes exact NIST-JANAF Shomate ideal-gas $\Delta_r H^\circ(T)$, $\Delta_r S^\circ(T)$, $\Delta_r G^\circ(T)$, $K_{\mathrm{eq}}(T)$, and equilibrium conversion $X_{\mathrm{eq}}(T, P)$ across `250–550 °C` and `1–20 bar`.
@@ -34,8 +34,10 @@ Version **3.0.0** expels all legacy uncomputed placeholders (including the store
 3. **Parametric 3D Anisotropic Tsai-Wu Integrity & Solver-Generated Metrics:**
    - Evaluates the 6-component thermo-electro-mechanical stress vector directly against orthotropic Ni-YSZ ceramic strengths: **`FI = 0.7123 <= 0.750`** (`+28.77%` safety reserve).
    - `data/regenesis_verification_metrics.json` is now generated directly from live solver outputs via `scripts/generate_metrics.py` with automated zero-drift unit tests.
-4. **Lyapunov-Stable Master Jacobian & LOCOCV (`src/master_jacobian_solver.py`):**
-   - Confirms `max Re(λ) = -0.1389 s⁻¹ < 0`, `99.96%` 60-second grid-shock attenuation (`>= 99.8%`), `15.0 μs` HIL DSP latency, and `3.47%` max LOCOCV RMSE.
+4. **Master Jacobian audit (`src/master_jacobian_solver.py`) — stability claim withdrawn pending governing dynamics:**
+   - **Audit finding:** this repository defines **no time-domain governing ODEs** $\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x})$ for the 4-state vector $\mathbf{x} = [T, C_i, \eta_{\text{act}}, \sigma_h]^{\mathsf{T}}$. The only differential equation is the steady 1D isothermal Sabatier PFR ODE $dX/dW = r_{\text{LHHW}}/F_{\mathrm{CO_2},0}$; the structural and electrochemical modules are algebraic constitutive maps. The 4×4 matrix used through v3.0.0 is a **prescribed** matrix whose entries have no derivation from governing equations, so its spectrum ($\max\,\mathrm{Re}(\lambda) = -0.1389\ \mathrm{s^{-1}}$) and the `99.96%` 60-second shock attenuation computed from it are **legacy values, not equation-derived evidence of Lyapunov stability**.
+   - **What is derived from the repository's equations** (central/one-sided finite differences at the operating points): the Sabatier PFR spatial linearization at the design-point outlet ($X = 0.981790$, $X_{\text{eq}} = 0.984469$) gives $\partial (dX/dW)/\partial X = -2.598\times 10^{-5}\ \mathrm{g_{cat}^{-1}} < 0$ (spatially relaxing toward equilibrium); and the static constitutive sensitivity Jacobian $\partial(\sigma_1,\sigma_2,\sigma_3,\tau_{23},\tau_{13},\tau_{12},\mathrm{FI},r_{\text{deg}})/\partial(T_{\text{op}},\eta_{\text{act}},\sigma_h)$ at the Pareto setpoint (1045.2 K, 0.142 V, 45.0 MPa), recorded in `data/regenesis_verification_metrics.json` → `jacobian_audit`.
+   - **Notebook #20 5-state mode, disclosed:** the NotebookLM notebook #20 test used a 5×5 matrix that the notebook code itself describes as a *"representative"* stiff matrix, with states [electrochemical potential, core temperature, CO₂ concentration, system pressure, methane fraction]. Reproduced verbatim, its eigenvalues are $-150.3153,\ -87.4008,\ -45.0737,\ -2.0145,\ \mathbf{+0.3044}$. The **unstable mode $+0.3044 > 0$** is reported here rather than omitted. Because those entries are illustrative inputs rather than equation-derived coefficients, this eigenvalue shows that the illustrative 5-state coupling is unstable; it is not a computed instability of the REGENESIS plant model. No 5th dynamic state with governing equations exists in this repository, so no stabilizing feedback law is claimed. A genuine stability assessment requires time-domain governing ODEs (thermal balance, species/pressure balances, electrochemical dynamics) that are not yet part of this repository.
 
 ---
 
@@ -67,8 +69,9 @@ Computed from NIST-JANAF ideal-gas Shomate polynomials (`src/sabatier_reactor_so
 | Parametric Tsai-Wu Failure Index | `FI = 0.7123` (`+28.77%`) | $\mathrm{FI} \le 0.750$ | 3D Anisotropic Ni-YSZ | PASS |
 | SOEC Stack Degradation Rate | `0.850% / 1,000 h` | `< 1.00% / 1,000 h` | Hauch et al. (2020) *Science* | PASS |
 | 10,000-Hour Capacity Retention | `91.50%` | `> 90.0%` | Arrhenius + Norton Creep | PASS |
-| Master Jacobian Spectral Bound | `-0.1389 s⁻¹` | `< 0.0 s⁻¹` | 4×4 Coupled Jacobian | PASS |
-| 60-Second Shock Attenuation | `99.96%` | `≥ 99.8%` | Strang Split Transient | PASS |
+| Master Jacobian Spectral Bound | `-0.1389 s⁻¹` (legacy) | `< 0.0 s⁻¹` | **Legacy prescribed** 4×4 matrix, not equation-derived | LEGACY — not verified |
+| 60-Second Shock Attenuation | `99.96%` (legacy) | `≥ 99.8%` | Strang split of legacy prescribed matrix | LEGACY — not verified |
+| Notebook #20 Illustrative 5-State Mode | `+0.3044` | `< 0.0` | Illustrative (non-derived) 5×5 matrix, reproduced verbatim | **UNSTABLE — disclosed** |
 | LOCOCV Spatial Generalization | `3.47%` max RMSE | `≤ 3.50%` | `data/lococv_cluster_validation.csv` | PASS |
 
 ---
@@ -91,9 +94,9 @@ Computed from NIST-JANAF ideal-gas Shomate polynomials (`src/sabatier_reactor_so
 pip install -r requirements.txt
 python src/sabatier_reactor_solver.py  # Verify NIST-JANAF equilibrium & Koschany LHHW 1D PFR
 python src/structural_yield_solver.py  # Verify Tsai-Wu FI, SOEC LHV eff & Hauch (2020) aging
-python src/master_jacobian_solver.py   # Verify 4x4 Jacobian Lyapunov spectrum
+python src/master_jacobian_solver.py   # Jacobian audit: derivable Jacobians, legacy 4x4, Notebook #20 5-state mode
 python scripts/generate_metrics.py     # Regenerate data/regenesis_verification_metrics.json
-pytest -v                              # 20/20 first-principles, kinetic & benchmark tests
+pytest -v                              # 26/26 first-principles, kinetic, benchmark & Jacobian-audit tests
 python scripts/validate_manifest.py    # Validate data/manifest.json schema & SHA-256 checksums
 python scripts/generate_figures.py     # Regenerate 300-DPI PNG + vector SVG figures
 ```

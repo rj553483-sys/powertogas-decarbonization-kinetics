@@ -59,6 +59,7 @@
       -0.45
     ]
   ],
+  "master_jacobian_matrix_provenance": "LEGACY prescribed 4x4 matrix (v1-v3.0.0); entries are not derived from governing equations. See jacobian_audit.",
   "cross_domain_closures": {
     "ohmic_heating_sensitivity": {
       "derivative": "dQ_dot / deta_act",
@@ -80,6 +81,7 @@
     "scheme": "Dual-time Strang Operator Splitting + Radau Stiff 1D PFR ODE",
     "courant_cfl_bound": 0.5,
     "spectral_stability_verified": true,
+    "spectral_stability_basis": "LEGACY prescribed 4x4 matrix, not derived from governing equations; see jacobian_audit (no time-domain stability Jacobian is derivable from this repository)",
     "spectral_stability_max_re_lambda": -0.138878,
     "lococv_max_rmse_percent": 3.47
   },
@@ -207,6 +209,108 @@
     "degradation_rate_per_1000hr_percent": 0.85,
     "hauch_2020_stack_limit_per_1000hr_percent": 1.0,
     "capacity_retention_10000hr_percent": 91.5
+  },
+  "jacobian_audit": {
+    "time_domain_governing_odes_defined": false,
+    "equation_derived_time_domain_jacobian": null,
+    "conclusion": "No time-domain stability Jacobian can be derived: the repository defines no dx/dt = f(x) for [T, C_i, eta_act, sigma_h]. The legacy -0.1389 s^-1 value comes from a prescribed matrix and is not evidence of Lyapunov stability.",
+    "legacy_prescribed_4state": {
+      "max_re_lambda": -0.138878,
+      "status": "legacy prescribed matrix; not an equation-derived stability result"
+    },
+    "sabatier_pfr_spatial_linearization": {
+      "equation": "dX/dW = r_LHHW(X; T, P) / F_CO2,0 (steady 1D isothermal PFR; W = catalyst weight)",
+      "X_outlet": 0.98179,
+      "spatial_eigenvalue_dg_dX_per_g": -2.598067e-05,
+      "dg_dT_per_g_per_K": -3.07955e-09,
+      "dg_dP_per_g_per_bar": 6.789768e-09,
+      "spatially_relaxing": true
+    },
+    "constitutive_sensitivity_jacobian": {
+      "inputs": [
+        "T_op_K",
+        "eta_act_V",
+        "sigma_h_MPa"
+      ],
+      "outputs": [
+        "sigma_1",
+        "sigma_2",
+        "sigma_3",
+        "tau_23",
+        "tau_13",
+        "tau_12",
+        "FI",
+        "r_deg"
+      ],
+      "operating_point": {
+        "T_op_K": 1045.2,
+        "eta_act_V": 0.142,
+        "sigma_h_MPa": 45.0
+      },
+      "jacobian": [
+        [
+          0.125,
+          0.0,
+          0.96
+        ],
+        [
+          0.1,
+          0.0,
+          0.76
+        ],
+        [
+          0.0,
+          0.0,
+          0.3
+        ],
+        [
+          0.0,
+          73.94366,
+          0.0
+        ],
+        [
+          0.0,
+          73.94366,
+          0.0
+        ],
+        [
+          0.0,
+          42.95775,
+          0.1355556
+        ],
+        [
+          0.001539581,
+          1.081563,
+          0.01490946
+        ],
+        [
+          0.01052782,
+          0.0,
+          0.01133333
+        ]
+      ],
+      "note": "Static constitutive sensitivities (finite differences); not a time-domain stability Jacobian. d(sigma)/dT_op at T_op = T_ref is a kink of max(0, T_op - T_ref); the central difference returns the average of the one-sided slopes."
+    },
+    "notebook20_illustrative_5state": {
+      "source": "NotebookLM notebook #20 illustrative ('representative') 5x5 matrix, reproduced verbatim",
+      "states": [
+        "electrochemical_potential",
+        "core_temperature",
+        "co2_concentration",
+        "system_pressure",
+        "methane_fraction"
+      ],
+      "eigenvalues_real": [
+        -150.3153,
+        -87.4008,
+        -45.0737,
+        -2.0145,
+        0.3044
+      ],
+      "max_re_lambda": 0.3044,
+      "unstable": true,
+      "equation_derived": false
+    }
   },
   "hil_latency": {
     "dsp_latency_us": 15.0,

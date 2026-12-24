@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased — 2026-12-24 (Master Jacobian audit: legacy provenance and Notebook #20 5-state disclosure)
+
+### Audit finding
+- `src/master_jacobian_solver.py` previously built its 4x4 "Master Jacobian" from hardcoded entries. The repository defines **no time-domain governing ODEs** `dx/dt = f(x)` for the state vector `[T, C_i, eta_act, sigma_h]`; the only differential equation is the steady 1D isothermal Sabatier PFR ODE `dX/dW = r_LHHW / F_CO2,0`, and the structural/electrochemical modules are algebraic constitutive maps. An equation-derived time-domain stability Jacobian therefore cannot be computed without inventing dynamics, and none was invented.
+
+### Changed
+- The hardcoded matrix is retained only as `LEGACY_PRESCRIBED_JACOBIAN_4STATE`, explicitly labeled as prescribed and not derived; its spectrum (`max Re(lambda) = -0.1389 s^-1`) and the 60 s shock attenuation (`99.96%`) are reported as legacy values, not as evidence of Lyapunov stability.
+- Added finite-difference Jacobians of the repository's actual equations: the Sabatier PFR spatial linearization at the design-point outlet (`d(dX/dW)/dX = -2.598e-5 g_cat^-1 < 0`, spatially relaxing; plus `d/dT` and `d/dP`), and the static constitutive sensitivity Jacobian of `(sigma_1, sigma_2, sigma_3, tau_23, tau_13, tau_12, FI, r_deg)` with respect to `(T_op, eta_act, sigma_h)` at the Pareto setpoint.
+- **Notebook #20 5-state mode disclosed:** the notebook's 5x5 matrix (described in the notebook code as "representative"; states: electrochemical potential, core temperature, CO2 concentration, system pressure, methane fraction) is reproduced verbatim and has eigenvalues `-150.3153, -87.4008, -45.0737, -2.0145, +0.3044`. The unstable mode `+0.3044` is reported in code output, `README.md`, tests, and `data/regenesis_verification_metrics.json` (`jacobian_audit`). Its entries are illustrative, not equation-derived, and no 5th dynamic state with governing equations exists in this repository, so no stabilizing control law is claimed.
+- `scripts/generate_metrics.py` writes the `jacobian_audit` block and provenance labels; Figure 3 labels now read "Legacy prescribed"; README benchmark rows for the Jacobian and shock attenuation are marked legacy. Added `tests/test_jacobian_audit.py` (6 tests): **26/26 passing**.
+
 ## v3.0.0 — 2026-12-24 (First-Principles Sabatier LHHW Kinetics, Hauch 2020 Reconciliation & Solver-Generated Metrics)
 
 ### Added

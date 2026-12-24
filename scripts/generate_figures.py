@@ -165,19 +165,19 @@ def make_figure3():
     ax1.axvspan(0.0, 0.35, color=C_RED, alpha=0.11, label=r"Unstable RHP ($\mathrm{Re}(\lambda) \geq 0$)")
     ax1.axvline(0.0, color=C_RED, ls="--", lw=1.8)
     ax1.axhline(0.0, color=C_GRAY, lw=0.8)
-    ax1.scatter(eigvals.real, eigvals.imag, color=C_BLUE, s=110, zorder=6, edgecolor="black", label=r"Coupled $4\times 4$ Jacobian Eigenvalues")
+    ax1.scatter(eigvals.real, eigvals.imag, color=C_BLUE, s=110, zorder=6, edgecolor="black", label=r"Legacy prescribed $4\times 4$ Jacobian")
     for idx, ev in enumerate(eigvals):
         y_off = 0.14 if ev.imag > 0.05 else (-0.18 if ev.imag < -0.05 else (0.12 if idx % 2 == 0 else -0.16))
         ax1.annotate(f"$\\lambda_{idx+1} = {ev.real:.3f}{ev.imag:+.3f}j$",
                      xy=(ev.real, ev.imag), xytext=(ev.real - 0.32, ev.imag + y_off),
                      fontsize=7.7, fontweight="bold", color=C_DARK)
-    ax1.annotate(f"Lyapunov Stable\n$\\max\\,\\mathrm{{Re}}(\\lambda) = {max_re:.4f} < 0$",
+    ax1.annotate(f"Legacy prescribed matrix\n$\\max\\,\\mathrm{{Re}}(\\lambda) = {max_re:.4f} < 0$\n(not equation-derived)",
                  xy=(max_re, 0), xytext=(-1.15, 0.55), fontsize=8.3,
                  bbox=dict(boxstyle="round,pad=0.35", fc="#F0FDF4", ec=C_GREEN),
                  arrowprops=dict(arrowstyle="->", color=C_GREEN, lw=1.2))
     ax1.set_xlabel(r"Real Part $\mathrm{Re}(\lambda)$ ($\mathrm{s}^{-1}$)")
     ax1.set_ylabel(r"Imaginary Part $\mathrm{Im}(\lambda)$ ($\mathrm{s}^{-1}$)")
-    ax1.set_title("(a) Coupled 4-Field Master Jacobian Spectrum")
+    ax1.set_title("(a) Legacy Prescribed 4-Field Jacobian Spectrum")
     ax1.set_xlim(-1.60, 0.30)
     ax1.set_ylim(-0.90, 0.90)
     ax1.legend(loc="lower left", fontsize=7.8)
