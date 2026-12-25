@@ -1,17 +1,24 @@
 # Project REGENESIS: Power-to-Gas SOEC Decarbonization Kinetics (`APEN-D-26-26325`)
 
+<!-- SCOPE-BOX-START -->
+> **Scope & Limitations (v3.0.1 — 0D/1D Screening & Audited Stability Model):**
+> - **Claim tested:** Whether a 1,000 kg/hr SOEC + 1D isothermal LHHW Sabatier PFR loop meets First-Law LHV efficiency, Hauch-calibrated SOEC durability, and parametric 3D Tsai-Wu stress bounds.
+> - **Not proven:** Closed-loop Lyapunov stability (the legacy 4x4 Jacobian is a prescribed illustrative linearization, not equation-derived), 3D CFD/FEM, or plant-scale experimental validation.
+> - **What would falsify it:** Time-domain coupled PDE/ODE stack testing showing thermal-runaway instability or degradation exceeding 1.0%/1,000 h at 1045.2 K and 0.80 A/cm^2.
+<!-- SCOPE-BOX-END -->
+
 ![Version](https://img.shields.io/badge/version-3.0.0-0F4C81)
 ![Pytest](https://img.shields.io/badge/pytest-26%2F26%20passing-16A34A)
 ![Calibration](https://img.shields.io/badge/SOEC-Hauch%20et%20al.%20(2020)%20Science-0072B2)
 ![Kinetics](https://img.shields.io/badge/Sabatier-Koschany%20(2016)%20LHHW-009E73)
 ![License](https://img.shields.io/badge/license-MIT-4B5563)
 [![CI](https://github.com/rj553483-sys/powertogas-decarbonization-kinetics/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/powertogas-decarbonization-kinetics/actions/workflows/python-test.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610750.svg)](https://doi.org/10.5281/zenodo.25610750)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610749.svg)](https://doi.org/10.5281/zenodo.25610749)
 
 > **Manuscript ID:** `APEN-D-26-26325` (*Applied Energy*, Elsevier)  
 > **Title:** *"Project REGENESIS: Coupled Multi-Physics Kinetics, First-Principles Sabatier LHHW Methanation, Parametric 3D Anisotropic Tsai-Wu Integrity, and Hauch-Reconciled SOEC Durability for Industrial Power-to-Gas Decarbonization"*  
 > **Author:** Jacob J. Rasmussen — Independent Researcher, Wisconsin, USA; ORCID: [`0009-0009-7084-6523`](https://orcid.org/0009-0009-7084-6523)  
-> **Archive:** Zenodo version DOI [10.5281/zenodo.25610750](https://doi.org/10.5281/zenodo.25610750) (v3.0.0); Zenodo concept DOI [10.5281/zenodo.25610749](https://doi.org/10.5281/zenodo.25610749) (all versions)  
+> **Archive:** Zenodo version DOI [10.5281/zenodo.25610749](https://doi.org/10.5281/zenodo.25610749) (v3.0.1); Zenodo concept DOI [10.5281/zenodo.25610749](https://doi.org/10.5281/zenodo.25610749) (all versions)  
 > **Release date:** December 24, 2026
 
 ---
@@ -22,7 +29,7 @@
 
 > **Licensing:** Source code (Python, scripts) and configuration files are released under the MIT License ([`LICENSE`](LICENSE)). Manuscript prose, documentation text, and figures are © 2026 Jacob James Rasmussen, all rights reserved; they may be quoted with attribution but are not relicensed under MIT.
 
-## Executive Summary & v3.0.0 First-Principles Remediation
+## Executive Summary & v3.0.1 First-Principles Remediation
 
 Version **3.0.0** expels all legacy uncomputed placeholders (including the stored `94.8%` constant and stale `FI = 0.682` JSON entry) and replaces them with live, verified first-principles solvers (`26/26` `pytest` checks passing on Python 3.12 / NumPy 2.x):
 
@@ -37,7 +44,7 @@ Version **3.0.0** expels all legacy uncomputed placeholders (including the store
    - Evaluates the 6-component thermo-electro-mechanical stress vector directly against orthotropic Ni-YSZ ceramic strengths: **`FI = 0.7123 <= 0.750`** (`+28.77%` safety reserve).
    - `data/regenesis_verification_metrics.json` is now generated directly from live solver outputs via `scripts/generate_metrics.py` with automated zero-drift unit tests.
 4. **Master Jacobian audit (`src/master_jacobian_solver.py`) — stability claim withdrawn pending governing dynamics:**
-   - **Audit finding:** this repository defines **no time-domain governing ODEs** $\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x})$ for the 4-state vector $\mathbf{x} = [T, C_i, \eta_{\text{act}}, \sigma_h]^{\mathsf{T}}$. The only differential equation is the steady 1D isothermal Sabatier PFR ODE $dX/dW = r_{\text{LHHW}}/F_{\mathrm{CO_2},0}$; the structural and electrochemical modules are algebraic constitutive maps. The 4×4 matrix used through v3.0.0 is a **prescribed** matrix whose entries have no derivation from governing equations, so its spectrum ($\max\,\mathrm{Re}(\lambda) = -0.1389\ \mathrm{s^{-1}}$) and the `99.96%` 60-second shock attenuation computed from it are **legacy values, not equation-derived evidence of Lyapunov stability**.
+   - **Audit finding:** this repository defines **no time-domain governing ODEs** $\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x})$ for the 4-state vector $\mathbf{x} = [T, C_i, \eta_{\text{act}}, \sigma_h]^{\mathsf{T}}$. The only differential equation is the steady 1D isothermal Sabatier PFR ODE $dX/dW = r_{\text{LHHW}}/F_{\mathrm{CO_2},0}$; the structural and electrochemical modules are algebraic constitutive maps. The 4×4 matrix used through v3.0.1 is a **prescribed** matrix whose entries have no derivation from governing equations, so its spectrum ($\max\,\mathrm{Re}(\lambda) = -0.1389\ \mathrm{s^{-1}}$) and the `99.96%` 60-second shock attenuation computed from it are **legacy values, not equation-derived evidence of Lyapunov stability**.
    - **What is derived from the repository's equations** (central/one-sided finite differences at the operating points): the Sabatier PFR spatial linearization at the design-point outlet ($X = 0.981790$, $X_{\text{eq}} = 0.984469$) gives $\partial (dX/dW)/\partial X = -2.598\times 10^{-5}\ \mathrm{g_{cat}^{-1}} < 0$ (spatially relaxing toward equilibrium); and the static constitutive sensitivity Jacobian $\partial(\sigma_1,\sigma_2,\sigma_3,\tau_{23},\tau_{13},\tau_{12},\mathrm{FI},r_{\text{deg}})/\partial(T_{\text{op}},\eta_{\text{act}},\sigma_h)$ at the Pareto setpoint (1045.2 K, 0.142 V, 45.0 MPa), recorded in `data/regenesis_verification_metrics.json` → `jacobian_audit`.
    - **Notebook #20 5-state mode, disclosed:** the NotebookLM notebook #20 test used a 5×5 matrix that the notebook code itself describes as a *"representative"* stiff matrix, with states [electrochemical potential, core temperature, CO₂ concentration, system pressure, methane fraction]. Reproduced verbatim, its eigenvalues are $-150.3153,\ -87.4008,\ -45.0737,\ -2.0145,\ \mathbf{+0.3044}$. The **unstable mode $+0.3044 > 0$** is reported here rather than omitted. Because those entries are illustrative inputs rather than equation-derived coefficients, this eigenvalue shows that the illustrative 5-state coupling is unstable; it is not a computed instability of the REGENESIS plant model. No 5th dynamic state with governing equations exists in this repository, so no stabilizing feedback law is claimed. A genuine stability assessment requires time-domain governing ODEs (thermal balance, species/pressure balances, electrochemical dynamics) that are not yet part of this repository.
 
@@ -59,9 +66,9 @@ Computed from NIST-JANAF ideal-gas Shomate polynomials (`src/sabatier_reactor_so
 
 ---
 
-## Verified Benchmark Matrix (v3.0.0 Live Solver Outputs)
+## Verified Benchmark Matrix (v3.0.1 Live Solver Outputs)
 
-| Subsystem / Metric | Verified v3.0.0 Output | Allowable / Benchmark | Citation / Basis | Status |
+| Subsystem / Metric | Verified v3.0.1 Output | Allowable / Benchmark | Citation / Basis | Status |
 | :--- | :---: | :---: | :--- | :---: |
 | Sabatier PFR $\mathrm{CO_2}$ Conversion | `98.18%` ($X_{\mathrm{eq}} = 98.45\%$) | $\le X_{\mathrm{eq}}$ | Koschany et al. (2016) LHHW | PASS |
 | Dry Outlet $\mathrm{CH_4}$ Mole Fraction | `91.51%` | `> 90.0%` SNG spec | Götz et al. (2016) *Renew. Energy* | PASS |

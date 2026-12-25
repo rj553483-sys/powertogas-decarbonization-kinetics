@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds journal-grade PDF deliverables for Project REGENESIS (APEN-D-26-26325, v3.0.0) using WeasyPrint."""
+"""Builds journal-grade PDF deliverables for Project REGENESIS (APEN-D-26-26325, v3.0.1) using WeasyPrint."""
 import os
 import sys
 import weasyprint
@@ -37,11 +37,11 @@ def build_main_manuscript():
     f3 = f"file://{FIG_DIR}/figure3_vector.svg"
     f4 = f"file://{FIG_DIR}/figure4_vector.svg"
     body = f"""
-<span class="meta-id">Manuscript ID: APEN-D-26-26325 (Project REGENESIS v3.0.0)</span>
+<span class="meta-id">Manuscript ID: APEN-D-26-26325 (Project REGENESIS v3.0.1)</span>
 <span class="meta-short">Coupled Power-to-Gas SOEC Kinetics &amp; Parametric Durability</span>
 <div class="journal-bar">
   <span>Applied Energy (Elsevier) — Full Technical Manuscript</span>
-  <span>Version 3.0.0 | December 24, 2026</span>
+  <span>Version 3.0.1 | December 24, 2026</span>
 </div>
 <h1 class="paper-title">Project REGENESIS: Coupled Multi-Physics Kinetics, Parametric 3D Anisotropic Tsai-Wu Integrity, and Hauch-Calibrated SOEC Durability for Industrial Power-to-Gas Decarbonization</h1>
 <div class="author-block">
@@ -51,12 +51,12 @@ def build_main_manuscript():
 
 <div class="abstract-box">
   <h2>Abstract</h2>
-  <p>We present <em>Project REGENESIS</em> (v3.0.0), a coupled thermo-electro-chemo-mechanical modeling and verification framework for 1,000 kg/hr industrial solid oxide electrolysis cell (SOEC) Power-to-Gas methanation reactors achieving {PFR['X_CH4_percent']:.2f}% CO<sub>2</sub> conversion ({PFR['y_CH4_dry_percent']:.2f}% dry CH<sub>4</sub>) and {PFR['eta_PtG_LHV_percent']:.2f}% First-Law LHV PtG efficiency. Addressing peer-reviewed reproducibility standards, version 3.0.0 replaces all hardcoded structural and aging placeholders with fully parametric constitutive solvers in <code>src/structural_yield_solver.py</code>: (1) a 3D anisotropic Tsai-Wu tensor failure model coupled to operating temperature <em>T</em><sub>op</sub>, activation overpotential &eta;<sub>act</sub>, and hydrostatic stress &sigma;<sub>h</sub>, evaluating directly to FI = {FI_NOM:.4f} &le; 0.750 (+{MARGIN_NOM:.1f}% safety reserve) at the Pareto setpoint (1045.2 K, 0.142 V, 45.0 MPa); and (2) an Arrhenius, current-density, and Norton-creep SOEC degradation model calibrated to Hauch et al. (2020, <em>Science</em> 370, eaba6118), reproducing {DEG_NOM:.3f}%/1,000 h (&lt; 1.00% Hauch stack bound) at <em>j</em> = 0.80 A/cm&sup2; and {RET_NOM:.2f}% capacity retention over 10,000 hours. An explicit Jacobian audit documents that the legacy 4&times;4 matrix (max Re(&lambda;) = {MAX_RE:.4f} s<sup>&minus;1</sup>, 99.96% 60-s attenuation) is a prescribed illustrative linearization rather than equation-derived proof of closed-loop Lyapunov stability (no time-domain state ODEs are defined for [T, C<sub>i</sub>, &eta;<sub>act</sub>, &sigma;<sub>h</sub>]), reports equation-derived Sabatier PFR spatial (&minus;2.598&times;10<sup>&minus;5</sup> g<sub>cat</sub><sup>&minus;1</sup>) and static constitutive sensitivities, and openly discloses an illustrative 5-state coupling matrix from Notebook #20 with an unstable mode (+0.3044 &gt; 0). HIL DSP latency is 15.0 &mu;s with 3.47% max LOCOCV spatial generalization RMSE.</p>
+  <p>We present <em>Project REGENESIS</em> (v3.0.1), a coupled thermo-electro-chemo-mechanical modeling and verification framework for 1,000 kg/hr industrial solid oxide electrolysis cell (SOEC) Power-to-Gas methanation reactors achieving {PFR['X_CH4_percent']:.2f}% CO<sub>2</sub> conversion ({PFR['y_CH4_dry_percent']:.2f}% dry CH<sub>4</sub>) and {PFR['eta_PtG_LHV_percent']:.2f}% First-Law LHV PtG efficiency. Addressing peer-reviewed reproducibility standards, version 3.0.1 replaces all hardcoded structural and aging placeholders with fully parametric constitutive solvers in <code>src/structural_yield_solver.py</code>: (1) a 3D anisotropic Tsai-Wu tensor failure model coupled to operating temperature <em>T</em><sub>op</sub>, activation overpotential &eta;<sub>act</sub>, and hydrostatic stress &sigma;<sub>h</sub>, evaluating directly to FI = {FI_NOM:.4f} &le; 0.750 (+{MARGIN_NOM:.1f}% safety reserve) at the Pareto setpoint (1045.2 K, 0.142 V, 45.0 MPa); and (2) an Arrhenius, current-density, and Norton-creep SOEC degradation model calibrated to Hauch et al. (2020, <em>Science</em> 370, eaba6118), reproducing {DEG_NOM:.3f}%/1,000 h (&lt; 1.00% Hauch stack bound) at <em>j</em> = 0.80 A/cm&sup2; and {RET_NOM:.2f}% capacity retention over 10,000 hours. An explicit Jacobian audit documents that the legacy 4&times;4 matrix (max Re(&lambda;) = {MAX_RE:.4f} s<sup>&minus;1</sup>, 99.96% 60-s attenuation) is a prescribed illustrative linearization rather than equation-derived proof of closed-loop Lyapunov stability (no time-domain state ODEs are defined for [T, C<sub>i</sub>, &eta;<sub>act</sub>, &sigma;<sub>h</sub>]), reports equation-derived Sabatier PFR spatial (&minus;2.598&times;10<sup>&minus;5</sup> g<sub>cat</sub><sup>&minus;1</sup>) and static constitutive sensitivities, and openly discloses an illustrative 5-state coupling matrix from Notebook #20 with an unstable mode (+0.3044 &gt; 0). HIL DSP latency is 15.0 &mu;s with 3.47% max LOCOCV spatial generalization RMSE.</p>
   <div class="keywords"><strong>Keywords:</strong> Solid oxide electrolysis (SOEC); Power-to-Gas decarbonization; Hauch et al. (2020) degradation; 3D anisotropic Tsai-Wu; Master Jacobian stability; LOCOCV.</div>
 </div>
 
-<h2>1. Introduction &amp; Parametric Constitutive Upgrade (v3.0.0)</h2>
-<p>High-temperature Ni-YSZ solid oxide electrolysis cells (SOECs; Mogensen et al., 2019) coupled to Koschany et al. (2016) Ni-catalyzed Sabatier methanation deliver {PFR['eta_PtG_LHV_percent']:.2f}% overall LHV PtG efficiency ({PFR['eta_meth_LHV_percent']:.2f}% methanation LHV vs. 82.94% First-Law ceiling), but industrial deployment is constrained by two tightly coupled degradation mechanisms: microstructural Ni coarsening/percolation loss under high current density and thermo-electro-mechanical cracking of brittle ceramic YSZ electrolytes during renewable grid transients. Version 3.0.0 replaces static point estimates with physically grounded, differentiable parametric equations anchored to Hauch et al. (2020) and verified across 26/26 automated <code>pytest</code> checks.</p>
+<h2>1. Introduction &amp; Parametric Constitutive Upgrade (v3.0.1)</h2>
+<p>High-temperature Ni-YSZ solid oxide electrolysis cells (SOECs; Mogensen et al., 2019) coupled to Koschany et al. (2016) Ni-catalyzed Sabatier methanation deliver {PFR['eta_PtG_LHV_percent']:.2f}% overall LHV PtG efficiency ({PFR['eta_meth_LHV_percent']:.2f}% methanation LHV vs. 82.94% First-Law ceiling), but industrial deployment is constrained by two tightly coupled degradation mechanisms: microstructural Ni coarsening/percolation loss under high current density and thermo-electro-mechanical cracking of brittle ceramic YSZ electrolytes during renewable grid transients. Version 3.0.1 replaces static point estimates with physically grounded, differentiable parametric equations anchored to Hauch et al. (2020) and verified across 26/26 automated <code>pytest</code> checks.</p>
 
 <h2>2. Governing Equations &amp; Coupled Closures</h2>
 <div class="eq-box">
@@ -79,7 +79,7 @@ def build_main_manuscript():
 
 <h2>3. Verification Results &amp; Coupled Multi-Physics Audit</h2>
 <table>
-  <thead><tr><th>Subsystem / Metric</th><th>Verified v3.0.0 Output</th><th>Design Bound / Target</th><th>Citation / Basis</th><th>Status</th></tr></thead>
+  <thead><tr><th>Subsystem / Metric</th><th>Verified v3.0.1 Output</th><th>Design Bound / Target</th><th>Citation / Basis</th><th>Status</th></tr></thead>
   <tbody>
     <tr><td>Parametric Tsai-Wu Failure Index</td><td>FI = {FI_NOM:.4f} (+{MARGIN_NOM:.1f}% reserve)</td><td>FI &le; 0.750</td><td>3D Anisotropic Ni-YSZ Tensor</td><td><span class="pass-badge">PASS</span></td></tr>
     <tr><td>SOEC Degradation Rate</td><td>{DEG_NOM:.3f}% / 1,000 h</td><td>&lt; 1.00% / 1,000 h</td><td>Hauch et al. (2020) <em>Science</em></td><td><span class="pass-badge">PASS</span></td></tr>
@@ -110,7 +110,7 @@ def build_main_manuscript():
 </div>
 
 <h2>5. Conclusions</h2>
-<p>Project REGENESIS v3.0.0 establishes a fully parametric, Hauch-calibrated reduced-order digital twin for industrial Power-to-Gas SOEC decarbonization with transparent Jacobian scope disclosure and 26/26 automated <code>pytest</code> checks passing on NumPy 2.x.</p>
+<p>Project REGENESIS v3.0.1 establishes a fully parametric, Hauch-calibrated reduced-order digital twin for industrial Power-to-Gas SOEC decarbonization with transparent Jacobian scope disclosure and 26/26 automated <code>pytest</code> checks passing on NumPy 2.x.</p>
 
 <h2>References</h2>
 <ol class="ref-list">
@@ -125,7 +125,7 @@ def build_main_manuscript():
 
 def build_supplementary():
     body = f"""
-<span class="meta-id">Supplementary Information — Project REGENESIS v3.0.0</span>
+<span class="meta-id">Supplementary Information — Project REGENESIS v3.0.1</span>
 <span class="meta-short">Parametric Constitutive Tables &amp; Test Suite</span>
 <div class="journal-bar"><span>Applied Energy — Supplementary Information (APEN-D-26-26325)</span><span>December 24, 2026</span></div>
 <h1 class="paper-title">Supplementary Information: Coupled 4&times;4 Master Jacobian, Orthotropic Strengths &amp; Reproduction Guide</h1>
@@ -173,7 +173,7 @@ def build_cover_letter():
   Date: December 24, 2026
 </div>
 <p><strong>To the Editor-in-Chief,</strong><br/><em>Applied Energy</em> (Elsevier)</p>
-<p>Please find enclosed our revised v3.0.0 manuscript (<strong>APEN-D-26-26325</strong>), <em>"Project REGENESIS: Coupled Multi-Physics Kinetics, Parametric 3D Anisotropic Tsai-Wu Integrity, and Hauch-Calibrated SOEC Durability for Industrial Power-to-Gas Decarbonization."</em></p>
+<p>Please find enclosed our revised v3.0.1 manuscript (<strong>APEN-D-26-26325</strong>), <em>"Project REGENESIS: Coupled Multi-Physics Kinetics, Parametric 3D Anisotropic Tsai-Wu Integrity, and Hauch-Calibrated SOEC Durability for Industrial Power-to-Gas Decarbonization."</em></p>
 <p>This revision replaces all hardcoded structural and aging constants with fully parametric, physically calibrated solvers anchored to Hauch et al. (2020, <em>Science</em> 370, eaba6118), achieving FI = {FI_NOM:.4f} &le; 0.750, {DEG_NOM:.3f}%/1,000 h degradation ({RET_NOM:.2f}% 10,000-hour retention), and transparent Jacobian-scope auditing (26/26 <code>pytest</code> checks passing).</p>
 <p style="margin-top:18px;">Sincerely,<br/><strong>Jacob James Rasmussen</strong><br/>ORCID: 0009-0009-7084-6523</p>
 """

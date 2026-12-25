@@ -1,6 +1,6 @@
 {
   "project": "Project REGENESIS",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "generated_by": "scripts/generate_metrics.py (direct solver outputs; zero hand-entered constants)",
   "title": "Autonomous Multi-Physics Self-Regulation and Thermal-Stress Bounding in High-Temperature Solid-Oxide CO2 Electrolysis and Sabatier Synthesis Loops",
   "manuscript_id": "APEN-D-26-26325",

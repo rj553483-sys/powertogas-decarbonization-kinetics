@@ -19,7 +19,7 @@
   "files": [
     {
       "path": "data/regenesis_verification_metrics.json",
-      "sha256": "4cc51b13ecedcd5977a0a54f7221a29d40ba41ae1c5dff0fa65a975af3c6c633",
+      "sha256": "1c089e243e286c7ba82a44009f981148a91407b81deb96c354e903d283f25e99",
       "bytes": 9255,
       "dataset_version": "v3.0.0",
       "data_tier": "summary",

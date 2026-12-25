@@ -1,19 +1,17 @@
 cff-version: 1.2.0
-message: "If you use this software or research, please cite it as below."
+message: "If you use this software or manuscript, please cite it as below."
 authors:
   - family-names: "Rasmussen"
-    given-names: "Jacob James"
+    given-names: "Jacob J."
     orcid: "https://orcid.org/0009-0009-7084-6523"
-title: "powertogas-decarbonization-kinetics"
-version: "3.0.0"
+    affiliation: "Independent Researcher, Wisconsin, USA"
+title: "Project REGENESIS: Coupled Multi-Physics Kinetics, Parametric 3D Tsai-Wu Integrity, and Hauch-Calibrated SOEC Durability"
+version: "3.0.1"
 date-released: "2026-12-24"
 license: MIT
 repository-code: "https://github.com/rj553483-sys/powertogas-decarbonization-kinetics"
-doi: "10.5281/zenodo.25610750"
+doi: "10.5281/zenodo.25610749"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25610750"
-    description: "Zenodo archive of version 3.0.0 (this version)"
-  - type: doi
     value: "10.5281/zenodo.25610749"
-    description: "Zenodo concept DOI (all versions)"
+    description: "Zenodo Concept DOI (resolves to latest version)"

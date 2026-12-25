@@ -182,11 +182,9 @@ def make_figure3():
     ax1.set_ylim(-0.90, 0.90)
     ax1.legend(loc="lower left", fontsize=7.8)
 
-    t_s = np.linspace(0, 60.0, 300)
-    x0 = np.array([1.0, 0.5, 0.2, 0.5])
-    norm0 = np.linalg.norm(x0)
-    norms = [np.linalg.norm(expm(jac.J * t) @ x0) / norm0 * 100.0 for t in t_s]
-    atten_60 = 100.0 - norms[-1]
+    t_s, traj, atten_60 = jac.simulate_transient_shock(duration_s=60.0, dt_s=0.1)
+    norm0 = np.linalg.norm(traj[0])
+    norms = [np.linalg.norm(x) / norm0 * 100.0 for x in traj]
 
     ax2.plot(t_s, norms, color=C_BLUE, lw=2.5, label=r"Normalized Perturbation $\|\delta\mathbf{x}(t)\| / \|\delta\mathbf{x}_0\|$ (%)")
     ax2.fill_between(t_s, 0, norms, color=C_BLUE, alpha=0.10)
